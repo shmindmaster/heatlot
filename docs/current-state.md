@@ -1,7 +1,7 @@
 # Current state
 
 What is true of Heatlot now. The authoritative behaviour inventory is the gate:
-`npm run verify:all`, `npm run gate` and `npm run drill` prove what the system
+`npm run verify:all`, `npm run gate` and `npm run gate:drill` prove what the system
 does, and [TESTING.md](./TESTING.md) describes what each one covers. This page
 summarises and names the gaps; when it disagrees with the gate, the gate wins.
 

@@ -29,10 +29,11 @@ and the change needs a plan.
 
 ## 3. The gate: something upstream failed closed
 
-If the run refused before a rule was evaluated, the cause is in the gate rather
-than the decision. `npm run gate` reports which precondition failed; a publishing
-gate refusal usually means an attempt to write to `data/`, `references/` or
-`schemas/`, which is blocked by design.
+If the run refused before a rule was evaluated, the cause is upstream of the
+decision rather than in it. `npm run gate` reports which release-gate check fell
+below its floor. A blocked write to `data/`, `references/` or `schemas/` is
+`hooks/publish-gate.mjs` refusing the tool call and printing `BLOCKED by
+publish-gate: <reason>`; that is the write boundary, not a rule.
 
 ## Do not
 

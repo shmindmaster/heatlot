@@ -237,8 +237,9 @@ and of its predecessor; the genesis receipt's predecessor is 64 zeros. Sequence 
 a monotonic logical counter, **not** a wall clock, so a run is reproducible and
 two runs can be diffed.
 
-Receipt kinds come from `policy/policy.json` → `ledger.kinds`: `context_assembled`,
-`decision_requested`, `decision_returned`, `verdict`, `authorization_minted`,
+Receipt kinds are declared in `policy/policy.json` → `ledger.kinds`:
+`context_assembled`, `decision_requested`, `decision_returned`, `verdict`,
+`authorization_minted`, `authorization_consumed`, `decision_failed`,
 `effect_performed`, `effect_denied`, `tripwire_fired`.
 
 **How to drive it.**
@@ -672,7 +673,7 @@ Applying mutations to a scratch copy means the harness has to copy the repositor
 and restore cleanly on failure. That is slower than in-place patching and worth
 it: in-place patching that dies mid-run leaves a sabotaged working tree.
 
-Five mutations is a floor, not a target. The number in the output is honest about
+Thirty mutations is a floor, not a target. The number in the output is honest about
 what is covered, not a score.
 
 # 4. Replay by default, live calls opt-in
