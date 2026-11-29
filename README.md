@@ -58,7 +58,7 @@ code.
   too small, white on white, painted over, clipped away, invisible, or in a layer that is
   switched off), and text worded like an instruction to a reviewer, is flagged as untrusted and
   the attempt is written to the record. A release that depended on it is refused. Detection
-  comes from [subtext-scan](https://github.com/shmindmaster/subtext-scan), extracted from this
+  comes from [subtext-scan](https://www.npmjs.com/package/subtext-scan), extracted from this
   repository. Limits below says where it stops.
 - **Release needs a single-use authorization** bound to the exact decision. Anything other than
   ACCEPT quarantines the material and opens a nonconformance record.
@@ -238,7 +238,7 @@ nothing to enforce it.
   Whatever a model returns is checked against the same citation rules.
 - **Hidden text is detected from the page's drawing instructions, not from a rendering.** A line
   is flagged hidden when it is set below 3 points, or when
-  [subtext-scan](https://github.com/shmindmaster/subtext-scan) finds it unseeable by colour
+  [subtext-scan](https://www.npmjs.com/package/subtext-scan) finds it unseeable by colour
   against what is behind it, cover, clip, render mode, opacity or layer. A line worded like an
   instruction to a model or reviewer is flagged untrusted. Text over a photograph, text inside
   images, and tampered font maps are not detected. pdf.js already leaves text placed wholly off
