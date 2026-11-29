@@ -5,6 +5,29 @@ drafts; software decides. `packages/broker` contains the effect broker.
 `mcp-servers/kestrel-foundry-data` is the read-only data boundary. `mcp-servers/heatlot`
 calls the same routes as the HTTP API. Kestrel Castings is fictional.
 
+## Mission
+
+Every certificate is checked against the record, and a release happens once,
+with an authorization that cannot be reused. The value is not that a model reads
+a mill test report; it is that a person can see what the model extracted, which
+rule decided, and what evidence the decision rests on.
+
+Authority: the code and the recorded evaluations are the source of truth. When
+this file drifts from them, they win and this file is corrected in the same pull
+request.
+
+## Start here
+
+`README.md` for what the product does. `docs/ARCHITECTURE.md` before changing the
+effect broker or the decision path. `docs/TESTING.md` before touching the gate.
+`docs/DATA.md` before regenerating anything under `data/`.
+
+## Tracker
+
+Work is tracked in **GitHub Issues** on this repository; there is no external
+board. A change that spans more than one sitting gets an issue first, and the
+number goes in the branch name. Anything smaller is the pull request itself.
+
 ## Commands
 
 ```text
@@ -36,7 +59,7 @@ in the checkout. Do not set `HEATLOT_LIVE` for these commands.
   `evals/cases/`, and `docs/ARCHITECTURE.md` together.
 - The root `AGENTS.md` applies in every directory.
 
-## Done
+## Definition of done
 
 `verify`, `gate`, and `drill` pass, and `docs/TESTING.md` matches the gate.
 Docs in `docs/` match the change. npm publish is a separate release.
@@ -59,6 +82,17 @@ Codex leads security review and becomes the primary PR reviewer after the transi
 - The model drafts. Policy and the effect broker control side effects and fail closed.
 - Keep the data MCP server read-only and the HTTP and MCP effect boundaries consistent.
 - Protect `data/`, `references/`, and `schemas/` from agent writes. Keep generated inputs and recorded evaluations reproducible.
+
+## Safety
+
+- No real supplier documents, customer names or part numbers anywhere in the
+  repository. Kestrel Castings and its packets are fictional by construction;
+  keep them that way.
+- `data/`, `references/` and `schemas/` are not agent-writable, and no change may
+  add an override around the effect broker or the release path.
+- Nothing is published to a foundry, and no material is released, from a test,
+  a demo or a script. Those paths fail closed by design; a change that loosens
+  that is a security change.
 
 ## Cloud setup
 
