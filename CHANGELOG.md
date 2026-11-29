@@ -6,10 +6,11 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-28
+
 ### Fixed
 - subtext-scan is resolved from the npm registry instead of a GitHub release
-  tarball in a repository that no longer exists. 
-pm ci failed with a 404 for
+  tarball in a repository that no longer exists. `npm ci` failed with a 404 for
   every clean install, including the container the release gate builds.
 
 ## [0.4.0] - 2026-11-18
