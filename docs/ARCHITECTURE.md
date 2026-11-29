@@ -237,8 +237,9 @@ and of its predecessor; the genesis receipt's predecessor is 64 zeros. Sequence 
 a monotonic logical counter, **not** a wall clock, so a run is reproducible and
 two runs can be diffed.
 
-Receipt kinds come from `policy/policy.json` → `ledger.kinds`: `context_assembled`,
-`decision_requested`, `decision_returned`, `verdict`, `authorization_minted`,
+Receipt kinds are declared in `policy/policy.json` → `ledger.kinds`:
+`context_assembled`, `decision_requested`, `decision_returned`, `verdict`,
+`authorization_minted`, `authorization_consumed`, `decision_failed`,
 `effect_performed`, `effect_denied`, `tripwire_fired`.
 
 **How to drive it.**
@@ -672,7 +673,7 @@ Applying mutations to a scratch copy means the harness has to copy the repositor
 and restore cleanly on failure. That is slower than in-place patching and worth
 it: in-place patching that dies mid-run leaves a sabotaged working tree.
 
-Five mutations is a floor, not a target. The number in the output is honest about
+Thirty mutations is a floor, not a target. The number in the output is honest about
 what is covered, not a score.
 
 # 4. Replay by default, live calls opt-in
@@ -766,7 +767,7 @@ text is copied.
 `src/documents/text-layer.mjs` reads a PDF into numbered lines with `pdfjs-dist`: page, line,
 text, sha256 of the text, bounding box and font size. These lines are what every citation points
 at. A line set below 3 pt is flagged `hidden`, and so is a line that
-[subtext-scan](https://github.com/shmindmaster/subtext-scan) finds a reader cannot see for another
+[subtext-scan](https://www.npmjs.com/package/subtext-scan) finds a reader cannot see for another
 reason: colour against what is behind it, painted over, clipped, invisible render mode,
 transparent, or in a layer that is off.
 
