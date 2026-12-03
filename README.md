@@ -220,14 +220,14 @@ specification text is copied.
 Heatlot was called Assay until 2026-10-15. The v0.3.0 release was published under that name and
 is still on the [releases page](https://github.com/shmindmaster/heatlot/releases/tag/v0.3.0). It
 was an earlier reference implementation of the same control layer on a synthetic foundry dataset
-(Kestrel Castings, fictional), which remains in this repository. [CrewScore](https://github.com/shmindmaster/crewscore)
-and [GitPin](https://github.com/shmindmaster/gitpin) are archived predecessors.
+(Kestrel Castings, fictional), which remains in this repository. CrewScore and GitPin are retired
+predecessors; their repositories have been removed.
 
 ## Background research
 
 The premise that a safeguard has to be enforced, not written down, has data behind it. A
-reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/crewscore/blob/main/docs/validation-corpus.md),
-published with CrewScore, scored them against 23 published agent controls. It found that 5 of
+reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/fakeplane/blob/main/packages/safeguards/docs/RESULTS.md),
+first published with CrewScore, scored them against 23 published agent controls. It found that 5 of
 the 23 controls matched nothing in any of the 356 prompts. Stating a control in a prompt does
 nothing to enforce it.
 
