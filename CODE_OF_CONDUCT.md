@@ -13,7 +13,7 @@ bad-faith behavior are not acceptable in project spaces.
 
 ## Enforcement
 
-Report conduct concerns privately to `owner@example.invalid`. Reports will be
+Report conduct concerns through a private GitHub security advisory on this repository. Reports will be
 reviewed in context and handled as confidentially as practical. The maintainer
 may edit or remove content, limit participation, or ban contributors when
 necessary to protect the project and its participants.
