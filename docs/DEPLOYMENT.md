@@ -7,15 +7,14 @@ checks as CI, publishes the GitHub release with `docs/TESTING.md` and
 `reports/eval-gate/report.json`, and publishes the npm package only when the
 repository variable `NPM_TRUSTED_PUBLISHING` is `true`.
 
-The npm job uses trusted publishing. No npm token is stored. npm can trust a
-workflow only after the package exists. v0.4.0 is already published; the following
-is the bootstrap procedure, not a step to repeat for every release:
+The npm job uses trusted publishing with a provenance attestation. No npm token is
+stored. The package exists on npm (v0.4.0 first, v0.4.2 current; released versions are tagged,
+for example `v0.4.2`). What remains is the one-time registry setup, which only the npm account
+owner can do:
 
-1. From a clean checkout of the release commit, `docker compose run --rm smoke`,
-   then `npm publish --access public` by the account that will own `heatlot`.
-2. On npm, add a trusted publisher: GitHub Actions, repository
-   `shmindmaster/heatlot`, workflow `release.yml`.
-3. Set the repository variable `NPM_TRUSTED_PUBLISHING` to `true`.
+1. On npm (package `heatlot`, Settings, Trusted Publisher), add: GitHub Actions, user
+   `shmindmaster`, repository `heatlot`, workflow filename `release.yml`, no environment.
+2. Set the repository variable `NPM_TRUSTED_PUBLISHING` to `true`.
 
 After that, bump `version` in `package.json`, merge, and tag
 `git tag -a vX.Y.Z -m "Heatlot X.Y.Z"`. The published check is

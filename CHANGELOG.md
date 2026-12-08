@@ -6,6 +6,10 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- The npm release job skips a version already on npm when its contents are identical and
+  fails when they differ. The author field links to https://saroshhussain.com.
+
 ## [0.4.2] - 2026-12-08
 
 ### Fixed
