@@ -221,7 +221,8 @@ Heatlot was called Assay until 2026-10-15. The v0.3.0 release was published unde
 is still on the [releases page](https://github.com/shmindmaster/heatlot/releases/tag/v0.3.0). It
 was an earlier reference implementation of the same control layer on a synthetic foundry dataset
 (Kestrel Castings, fictional), which remains in this repository. CrewScore and GitPin are retired
-predecessors; their repositories have been removed.
+predecessors; their repositories have been removed. CrewScore's safeguard scoring continues as
+[prompt-safeguards](https://github.com/shmindmaster/fakeplane/tree/main/packages/safeguards).
 
 ## Background research
 
