@@ -6,6 +6,12 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-08
+
+### Fixed
+- The README on npm linked to the removed CrewScore, GitPin and subtext-scan
+  repositories. Every link now resolves, and subtext-scan points at its npm page.
+
 ## [0.4.1] - 2026-11-28
 
 ### Fixed
