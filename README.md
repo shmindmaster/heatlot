@@ -2,7 +2,7 @@
 
 # Heatlot
 
-### Every certificate, checked against the record.
+### Every guard in Heatlot has a mutation that removes it. 30 patches, 30 caught. Then the model reads your supplier certificates and the specification's rules decide.
 
 **Heatlot checks supplier certificates of conformance and mill test reports before material is accepted. An AI model reads the paperwork. The specification's rules decide whether the material can be released, and every reason points at the page and line that supports it.**
 
