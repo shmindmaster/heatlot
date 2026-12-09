@@ -20,8 +20,8 @@ For receiving-inspection and supplier-quality teams.
 
 ---
 
-> **Synthetic data only.** Every packet, company, mill, part number and specification in this
-> repository is invented, and Heatlot has only been run on those. It is a reference
+> **Production-shaped example data only.** Every packet, company, mill, part number and specification in this
+> repository is a constructed example record, so no supplier or customer records are exposed, and Heatlot has only been run on those. It is a reference
 > implementation, not a hosted service or a compliance certification. See [Status](#status).
 
 ## What it does
