@@ -60,8 +60,9 @@ jobs:
   npm:
     name: Publish heatlot to npm
     needs: gate
-    # Off until the package exists on npm and this workflow is its trusted publisher
+    # Off until this workflow is registered as the package's trusted publisher on npmjs.com
     # (docs/DEPLOYMENT.md). Then set the repository variable NPM_TRUSTED_PUBLISHING to true.
+    # A version already on npm is skipped when its contents are identical and fails when they differ.
     if: vars.NPM_TRUSTED_PUBLISHING == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -81,5 +82,21 @@ jobs:
         run: test "${GITHUB_REF_NAME}" = "v$(node -p 'require("./package.json").version')"
       - name: The package installs and runs on its own
         run: npm run smoke:package
+      - name: Compare with the version on npm
+        id: registry
+        run: |
+          set -euo pipefail
+          spec=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          packed=$(npm pack --dry-run --json --ignore-scripts | node -p 'JSON.parse(require("fs").readFileSync(0))[0].integrity')
+          published=$(npm view "$spec" dist.integrity 2>/dev/null || true)
+          if [ -z "$published" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif [ "$published" = "$packed" ]; then
+            echo "::notice::$spec is already on npm with identical contents. Nothing to publish."
+          else
+            echo "::error::$spec is already on npm with different contents. Bump the version and push a new tag."
+            exit 1
+          fi
       - name: Publish with provenance (npm trusted publishing, no stored token)
+        if: steps.registry.outputs.publish == 'true'
         run: npm publish --provenance --access public
