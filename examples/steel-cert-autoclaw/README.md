@@ -2,9 +2,9 @@
 
 A small machine shop can't put steel on the floor until someone checks the supplier's paperwork: the mill test report (MTR) and the distributor's certificate of conformance (CoC). The chemistry and mechanical results have to sit inside the specification, and the heat number has to tie the bars in the rack to the test results. This is usually done by eye, one PDF at a time.
 
-I gave [AutoClaw](https://x.com/AutoClawAIer) that job for six fictional deliveries. It had to read twelve PDFs and write the inspection report, the receiving log, and the emails to the supplier.
+I gave [AutoClaw](https://x.com/AutoClawAIer) that job for six example deliveries. It had to read twelve PDFs and write the inspection report, the receiving log, and the emails to the supplier.
 
-**Everything here is fictional:** the shop, the supplier, the mill, the heats, the people and the specification HLS-4140 Rev C. It is not engineering or quality advice.
+**Everything here is production-shaped example data:** the shop, the supplier, the mill, the heats, the people and the specification HLS-4140 Rev C. It is not engineering or quality advice.
 
 ## Result
 
@@ -46,7 +46,7 @@ npm run generate
 npx heatlot verify packets/PKT-31006 --provider reference
 ```
 
-`npm run generate` writes `packets/`, and its PDFs are byte-identical to `inbound/`. Heatlot needs the `packet.json` the generator writes next to each pair of PDFs, which holds the PO line. The `reference` provider is a deterministic reader for this synthetic layout, not an AI model; Heatlot's rules decide the verdict.
+`npm run generate` writes `packets/`, and its PDFs are byte-identical to `inbound/`. Heatlot needs the `packet.json` the generator writes next to each pair of PDFs, which holds the PO line. The `reference` provider is a deterministic reader for this example layout, not an AI model; Heatlot's rules decide the verdict.
 
 ## License
 

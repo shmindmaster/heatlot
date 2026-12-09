@@ -1,6 +1,6 @@
-# Kestrel Castings — Quality document library (SYNTHETIC DEMO DATA)
+# Kestrel Castings — Quality document library (PRODUCTION-SHAPED EXAMPLE DATA)
 
-SharePoint-style document tree for the quality department demo. All content is synthetic.
+SharePoint-style document tree for the quality department demo. All content is production-shaped example data, with no client records.
 
 | Folder | Contents |
 |---|---|

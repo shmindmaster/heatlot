@@ -84,7 +84,7 @@ PKT-24002, a PO line for 4140 bar with a mill test report and a certificate of c
 exits with code 3 (INCOMPLETE), so your shell may print an error line after the output. That is
 the expected result.
 
-For the full flow — the eight synthetic packets, the console and the mutation harness — clone
+For the full flow — the eight production-shaped example packets, the console and the mutation harness — clone
 the repository:
 
 ```bash
@@ -131,7 +131,7 @@ Exit codes: `0` ACCEPT, `3` INCOMPLETE, `4` NONCONFORMING, `5` refused by the br
 `2` is a usage or operational error. See [Development](docs/DEVELOPMENT.md) for container commands
 and [Integrations](docs/INTEGRATIONS.md) for API, MCP and provider configuration.
 
-The repository ships eight synthetic packets in `data/packets/`, covering ACCEPT, INCOMPLETE and
+The repository ships eight production-shaped example packets in `data/packets/`, covering ACCEPT, INCOMPLETE and
 NONCONFORMING outcomes.
 
 The same flow over HTTP, with the console in a browser:
@@ -198,14 +198,14 @@ design stops and what it does not.
 ## Status
 
 Heatlot is an early public reference implementation. The full inspection flow runs and is tested
-in CI, on synthetic data. The `heatlot` package is published on npm (v0.4.0): `npx heatlot demo`
+in CI, on the production-shaped example data. The `heatlot` package is published on npm (v0.4.0): `npx heatlot demo`
 runs the hero packet with no clone and no API key. Every release passes the full gate before the
 GitHub release and the npm publish ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 | Milestone | State |
 |---|---|
 | Control layer: broker, single-use payload-bound release, signed receipts, mutation harness | **Done**, in CI |
-| Synthetic supplier packets: CoC and MTR PDFs, a scanned-looking copy, a hidden-text attack | **Done** |
+| Production-shaped example supplier packets: CoC and MTR PDFs, a scanned-looking copy, a hidden-text attack | **Done** |
 | Extraction with page and line citations | **Done** with replayed, authored extractions, which the output labels as such; a live model adapter for extraction is planned |
 | Specification rules, verdicts, single-use release, quarantine and NCR | **Done**, CLI `heatlot verify` |
 | HTTP API with a generated OpenAPI 3.1 document and Scalar docs; MCP server | **Done**, `heatlot serve`, `/docs/api` |
@@ -219,8 +219,8 @@ specification text is copied.
 
 Heatlot was called Assay until 2026-10-15. The v0.3.0 release was published under that name and
 is still on the [releases page](https://github.com/shmindmaster/heatlot/releases/tag/v0.3.0). It
-was an earlier reference implementation of the same control layer on a synthetic foundry dataset
-(Kestrel Castings, fictional), which remains in this repository. CrewScore and GitPin are retired
+was an earlier reference implementation of the same control layer on a production-shaped example foundry dataset
+(Kestrel Castings, an example company), which remains in this repository. CrewScore and GitPin are retired
 predecessors; their repositories have been removed. CrewScore's safeguard scoring continues as
 [prompt-safeguards](https://github.com/shmindmaster/fakeplane/tree/main/packages/safeguards).
 
