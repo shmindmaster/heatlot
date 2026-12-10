@@ -122,7 +122,7 @@ The AZ91D iron limit (0.004%) is tight on purpose — HT-4466 exceeded it (NCR-2
 ### Customers (5)
 
 Aerbridge Systems · Helix Rotorcraft · Meridian Aerostructures · Kestrel Defense Systems ·
-Summit Aero Engines. (All fictional.)
+Summit Aero Engines. (All invented example companies.)
 
 ### Cause codes (12)
 

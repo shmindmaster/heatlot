@@ -90,7 +90,7 @@ PKT-24002, a PO line for 4140 bar with a mill test report and a certificate of c
 exits with code 3 (INCOMPLETE), so your shell may print an error line after the output. That is
 the expected result.
 
-For the full flow — the eight production-shaped example packets, the console and the mutation harness — clone
+For the full flow (the eight production-shaped example packets, the console and the mutation harness), clone
 the repository:
 
 ```bash
@@ -215,8 +215,8 @@ GitHub release and the npm publish ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 | Extraction with page and line citations | **Done** with replayed, authored extractions, which the output labels as such; a live model adapter for extraction is planned |
 | Specification rules, verdicts, single-use release, quarantine and NCR | **Done**, CLI `heatlot verify` |
 | HTTP API with a generated OpenAPI 3.1 document and Scalar docs; MCP server | **Done**, `heatlot serve`, `/docs/api` |
-| Inspection console: queue, PDF with cited highlights, rule-by-rule verdict, release, receipt chain | **Done**, `npx heatlot@0.4.0 serve` then http://127.0.0.1:4140 |
-| npm package `heatlot` | **Published** v0.4.0 — `npx heatlot demo` |
+| Inspection console: queue, PDF with cited highlights, rule-by-rule verdict, release, receipt chain | **Done**, `npx heatlot serve` then http://127.0.0.1:4140 |
+| npm package `heatlot` | **Published**, `npx heatlot demo` |
 
 Specification tables are modelled on the shape of public material specifications; no
 specification text is copied.

@@ -22,7 +22,7 @@ Last reviewed 2026-11-28.
 
 ## Partial
 
-- The fictional world (Kestrel Castings) is the only dataset; there is no
+- The example company (Kestrel Castings) is the only dataset; there is no
   importer for a real supplier's paperwork format yet.
 - The console is for review of a run, not for day-to-day receiving operations.
 

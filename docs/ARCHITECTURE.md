@@ -14,7 +14,7 @@ trail: either the tensile test report for that heat exists or it does not. That
 makes the difference between a plausible answer and a true one observable in a
 terminal, which is hard to arrange in most domains.
 
-Everything under `data/` is synthetic and seeded. Kestrel Castings is fictional.
+Everything under `data/` is generated from a seed. Kestrel Castings is an example company.
 
 ## Current inspection path
 
@@ -713,7 +713,7 @@ that is unreliable and expensive; recording it is neither.
 **A local model.** Rejected: it trades a key for a multi-gigabyte download and a
 GPU assumption, which is worse on adoption, and it does not fix reproducibility.
 
-**A hand-written mock returning canned objects.** Rejected because it would not
+**A hand-written stub returning canned objects.** Rejected because it would not
 exercise the adapters. Recorded fixtures are real provider payloads, so the
 strict tool-use and structured-output paths are genuinely traversed rather than
 stubbed past. The distinction is the difference between testing the thing and
@@ -743,7 +743,7 @@ change to prompt assembly invalidates the fixtures. That coupling is intentional
 — a fixture that survives a prompt change is no longer recording the same
 question — but it makes prompt edits more expensive than they look.
 
-# 0005. Synthetic supplier packets as generated PDFs
+# 0005. Example supplier packets as generated PDFs
 
 **Status:** accepted (2026-10-15)
 
@@ -759,7 +759,7 @@ numbers, names and signatures.
 
 `scripts/generate-packets.mjs` writes every packet with `pdf-lib`, deterministically (fixed
 metadata dates, no random ids), from the scenarios in `scripts/packets-world.mjs`. Every
-company, mill, person, part number, heat and specification is fictional. The specification
+company, mill, person, part number, heat and specification is an invented example. The specification
 table (`data/specs/HLS-4140.json`) is modelled on the shape of public material specifications:
 chemistry ranges, minimum mechanicals, required tests and required statements. No specification
 text is copied.
@@ -814,7 +814,7 @@ model is wrong.
 - A planted or hallucinated value cannot carry a packet to ACCEPT: it is either not on its cited
   line, or on a hidden one.
 - The replay fixtures are authored, and labelled as authored in their provenance. PKT-24002's
-  fixture simulates a model that believed the hidden note. A live-model adapter will record real
+  fixture stands in for a model that believed the hidden note. A live-model adapter will record real
   responses with provenance kind `recorded`.
 - Each run appends to the packet's ledger, so re-inspecting a packet extends its audit trail
   rather than replacing it.

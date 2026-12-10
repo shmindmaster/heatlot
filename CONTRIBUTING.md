@@ -8,7 +8,7 @@ model supplies judgment.
 
 Open an issue first for a new control surface, a changed policy contract, or a
 large port. Small fixes may go directly to a pull request. Keep examples
-synthetic and never commit secrets, customer data, or proprietary prompts.
+generated and never commit secrets, customer data, or proprietary prompts.
 
 ## Local verification
 

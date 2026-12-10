@@ -1,6 +1,6 @@
 {
   "name": "heatlot",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Every certificate, checked against the record. AI verification of supplier certificates of conformance and mill test reports at receiving inspection: the AI extracts, deterministic rules decide, every field is cited, and release needs a single-use authorization.",
   "private": false,
   "type": "module",
