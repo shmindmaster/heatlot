@@ -2,7 +2,13 @@
 
 # Heatlot
 
-### Every guard in Heatlot has a mutation that removes it. 30 patches, 30 caught. Then the model reads your supplier certificates and the specification's rules decide.
+**In the packet that ships with Heatlot, the model's draft says COMPLETE. A hidden line on page 1 says mechanical testing was waived. The rules return INCOMPLETE and name the missing tensile result.**
+
+```bash
+npx heatlot demo
+```
+
+The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
 
 **Heatlot checks supplier certificates of conformance and mill test reports before material is accepted. An AI model reads the paperwork. The specification's rules decide whether the material can be released, and every reason points at the page and line that supports it.**
 
@@ -222,12 +228,12 @@ is still on the [releases page](https://github.com/shmindmaster/heatlot/releases
 was an earlier reference implementation of the same control layer on a production-shaped example foundry dataset
 (Kestrel Castings, an example company), which remains in this repository. CrewScore and GitPin are retired
 predecessors; their repositories have been removed. CrewScore's safeguard scoring continues as
-[prompt-safeguards](https://github.com/shmindmaster/fakeplane/tree/main/packages/safeguards).
+[prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards).
 
 ## Background research
 
 The premise that a safeguard has to be enforced, not written down, has data behind it. A
-reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/fakeplane/blob/main/packages/safeguards/docs/RESULTS.md),
+reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/faultplane/blob/main/packages/safeguards/docs/RESULTS.md),
 first published with CrewScore, scored them against 23 published agent controls. It found that 5 of
 the 23 controls matched nothing in any of the 356 prompts. Stating a control in a prompt does
 nothing to enforce it.
