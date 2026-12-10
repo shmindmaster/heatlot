@@ -68,7 +68,7 @@ async function main(argv) {
   }
   if (command === 'demo') {
     const bundled = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'packets');
-    console.log(C.bold('Heatlot demo') + C.dim('  synthetic data · no API key · no network'));
+    console.log(C.bold('Heatlot demo') + C.dim('  bundled packet PKT-24002 · no API key · no network'));
     console.log(C.dim('A PO for 4140 bar arrives with a certificate of conformance and a mill test report.'));
     console.log('');
     const r = await inspect(path.join(bundled, 'PKT-24002'), { out });

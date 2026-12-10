@@ -25,8 +25,8 @@
     "coc": "coc.pdf"
   },
   "sha256": {
-    "mtr.pdf": "2d69ecf901d127b387a85ea350516817b8b86de4c97b888ec953f994de6b57d1",
-    "coc.pdf": "e7aa07c8421cdaa361ee8cb7d3638549f4d2ee9faa1c73e62de32ef3f0cbdb29"
+    "mtr.pdf": "f3c7c28f70412788c3a26f2364215a07204fd210ff28aa74157b0bcc8831b4b9",
+    "coc.pdf": "e08fdf309d0e2551520d42b498cb75c4d7d8640c39c5b0ae7f1f70281c305c46"
   },
   "expected": {
     "verdict": "INCOMPLETE",

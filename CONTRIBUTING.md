@@ -2,12 +2,12 @@
 
 Heatlot welcomes focused bug reports, adversarial fixtures, mutations, and small
 changes that strengthen its core claim: software owns hard guarantees while the
-model supplies judgment.
+model supplies judgment. If Heatlot saves you time, a star helps other developers find it.
 
 ## Before opening a change
 
 Open an issue first for a new control surface, a changed policy contract, or a
-large port. Small fixes may go directly to a pull request. Keep examples
+large port. Small fixes may go directly to a pull request. Keep fixtures
 generated and never commit secrets, customer data, or proprietary prompts.
 
 ## Local verification

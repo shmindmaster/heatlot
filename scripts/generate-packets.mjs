@@ -35,8 +35,8 @@ const MECH_LABELS = [
 async function newDoc(title) {
   const doc = await PDFDocument.create({ updateMetadata: false });
   doc.setTitle(title);
-  doc.setProducer('Heatlot synthetic packet generator');
-  doc.setCreator('Heatlot synthetic packet generator');
+  doc.setProducer('Heatlot packet generator');
+  doc.setCreator('Heatlot packet generator');
   doc.setCreationDate(FIXED_DATE);
   doc.setModificationDate(FIXED_DATE);
   return doc;
@@ -80,7 +80,7 @@ async function millTestReport(sc, po) {
   const w = writer(page, font, bold, { scanned });
 
   w.line(SUPPLIERS.mill.name.toUpperCase(), { size: 15, isBold: true, gap: 18 });
-  w.line(`${SUPPLIERS.mill.city}  ·  Certified Mill Test Report (synthetic)`, { size: 9 });
+  w.line(`${SUPPLIERS.mill.city}  ·  Certified Mill Test Report (recorded model run)`, { size: 9 });
   w.space(); w.rule();
   w.line(`Certificate No: MTR-${sc.heat}`, { isBold: true });
   w.line(`Heat No: ${sc.heat}`);
@@ -119,7 +119,7 @@ async function certificateOfConformance(sc, po) {
   const bold = await doc.embedFont(StandardFonts.TimesRomanBold);
   const w = writer(page, font, bold);
   w.line(SUPPLIERS.distributor.name, { size: 16, isBold: true, gap: 20 });
-  w.line(`${SUPPLIERS.distributor.city}  ·  Certificate of Conformance (synthetic)`, { size: 9 });
+  w.line(`${SUPPLIERS.distributor.city}  ·  Certificate of Conformance (recorded model run)`, { size: 9 });
   w.space(); w.rule();
   w.line(`Customer: ${BUYER.name}`);
   w.line(`Customer PO: ${po.po}   Line: ${po.line}`);

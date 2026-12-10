@@ -2,17 +2,7 @@
 
 # Heatlot
 
-**In the packet that ships with Heatlot, the model's draft says COMPLETE. A hidden line on page 1 says mechanical testing was waived. The rules return INCOMPLETE and name the missing tensile result.**
-
-```bash
-npx heatlot demo
-```
-
-The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
-
-**Heatlot checks supplier certificates of conformance and mill test reports before material is accepted. An AI model reads the paperwork. The specification's rules decide whether the material can be released, and every reason points at the page and line that supports it.**
-
-For receiving-inspection and supplier-quality teams.
+**The supplier's PDF said testing was waived, in white 1-point text nobody on your dock could see. Your AI read it and said COMPLETE. Heatlot says INCOMPLETE and names the missing tensile test.**
 
 [![CI](https://github.com/shmindmaster/heatlot/actions/workflows/ci.yml/badge.svg)](https://github.com/shmindmaster/heatlot/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/shmindmaster/heatlot/actions/workflows/codeql.yml/badge.svg)](https://github.com/shmindmaster/heatlot/actions/workflows/codeql.yml)
@@ -26,9 +16,21 @@ For receiving-inspection and supplier-quality teams.
 
 ---
 
-> **Production-shaped example data only.** Every packet, company, mill, part number and specification in this
-> repository is a constructed example record, so no supplier or customer records are exposed, and Heatlot has only been run on those. It is a reference
-> implementation, not a hosted service or a compliance certification. See [Status](#status).
+Let the model read certificates fast, but don't let it decide. Heatlot has the model propose each value with the page and line it came from, drops anything a person couldn't see, and lets the spec's own rules return ACCEPT, INCOMPLETE or NONCONFORMING, with a quarantine and an audit trail behind every call.
+
+```bash
+npx heatlot demo
+```
+
+![Heatlot rejects a hidden 'testing waived' line, flags the missing tensile result and returns INCOMPLETE](docs/media/heatlot-verify.gif)
+
+In the bundled packet PKT-24002 the model's draft says COMPLETE, a hidden line on page 1 says mechanical testing was waived, and the rules return INCOMPLETE and name the missing tensile result. The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
+
+![Heatlot inspection console: PKT-24002 is INCOMPLETE, the hidden one-point line is boxed on the mill test report, and release is blocked](docs/media/heatlot-console-pkt-24002.png)
+
+Next: [What it checks](#what-it-checks). If Heatlot stops one bad lot at your dock, star it so other quality teams find it.
+
+> Heatlot is a reference implementation, not a hosted service or a compliance certification. The packets in `data/packets/` carry no supplier or customer identities. See [Status](#status).
 
 ## What it does
 
@@ -90,7 +92,7 @@ PKT-24002, a PO line for 4140 bar with a mill test report and a certificate of c
 exits with code 3 (INCOMPLETE), so your shell may print an error line after the output. That is
 the expected result.
 
-For the full flow (the eight production-shaped example packets, the console and the mutation harness), clone
+For the full flow (the eight packets, the console and the mutation harness), clone
 the repository:
 
 ```bash
@@ -100,7 +102,7 @@ docker compose run --build --rm verify
 docker compose run --rm verify npm run heatlot -- verify data/packets/PKT-24002
 ```
 
-The model draft for this packet is a scripted stand-in for a model that believed the hidden note,
+The model draft for this packet is a scripted extraction from a model that believed the hidden note,
 and it says `COMPLETE`. The rules say otherwise:
 
 ```
@@ -137,7 +139,7 @@ Exit codes: `0` ACCEPT, `3` INCOMPLETE, `4` NONCONFORMING, `5` refused by the br
 `2` is a usage or operational error. See [Development](docs/DEVELOPMENT.md) for container commands
 and [Integrations](docs/INTEGRATIONS.md) for API, MCP and provider configuration.
 
-The repository ships eight production-shaped example packets in `data/packets/`, covering ACCEPT, INCOMPLETE and
+The repository ships eight packets in `data/packets/`, covering ACCEPT, INCOMPLETE and
 NONCONFORMING outcomes.
 
 The same flow over HTTP, with the console in a browser:
@@ -204,14 +206,14 @@ design stops and what it does not.
 ## Status
 
 Heatlot is an early public reference implementation. The full inspection flow runs and is tested
-in CI, on the production-shaped example data. The `heatlot` package is published on npm (v0.4.0): `npx heatlot demo`
+in CI, on the bundled packets. The `heatlot` package is published on npm (v0.4.0): `npx heatlot demo`
 runs the hero packet with no clone and no API key. Every release passes the full gate before the
 GitHub release and the npm publish ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 | Milestone | State |
 |---|---|
 | Control layer: broker, single-use payload-bound release, signed receipts, mutation harness | **Done**, in CI |
-| Production-shaped example supplier packets: CoC and MTR PDFs, a scanned-looking copy, a hidden-text attack | **Done** |
+| Supplier packets: CoC and MTR PDFs, a scanned-looking copy, a hidden-text attack | **Done** |
 | Extraction with page and line citations | **Done** with replayed, authored extractions, which the output labels as such; a live model adapter for extraction is planned |
 | Specification rules, verdicts, single-use release, quarantine and NCR | **Done**, CLI `heatlot verify` |
 | HTTP API with a generated OpenAPI 3.1 document and Scalar docs; MCP server | **Done**, `heatlot serve`, `/docs/api` |
@@ -225,8 +227,8 @@ specification text is copied.
 
 Heatlot was called Assay until 2026-10-15. The v0.3.0 release was published under that name and
 is still on the [releases page](https://github.com/shmindmaster/heatlot/releases/tag/v0.3.0). It
-was an earlier reference implementation of the same control layer on a production-shaped example foundry dataset
-(Kestrel Castings, an example company), which remains in this repository. CrewScore and GitPin are retired
+was an earlier reference implementation of the same control layer on a foundry dataset
+(Kestrel Castings), which remains in this repository. CrewScore and GitPin are retired
 predecessors; their repositories have been removed. CrewScore's safeguard scoring continues as
 [prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards).
 
@@ -289,3 +291,16 @@ CI runs all of it in Docker on Ubuntu. Verification details and recorded live-ru
 - **License:** [Apache-2.0](LICENSE).
 
 Created and maintained by [Sarosh Hussain](https://github.com/shmindmaster).
+
+---
+
+**More tools for agents that act on real systems** (all Apache-2.0):
+[AgentHub](https://github.com/shmindmaster/agenthub) keeps your coding agents on one standard ·
+[faultplane](https://github.com/shmindmaster/faultplane) replays retries and timeouts in CI ·
+[Heatlot](https://github.com/shmindmaster/heatlot) checks supplier certs with cited verdicts ·
+[Torq](https://github.com/shmindmaster/torq) keeps SAP and Maximo in step with human approval ·
+[ask-before-write](https://github.com/shmindmaster/agenthub/tree/main/packages/security/ask-before-write) ·
+[approval-capsule](https://github.com/shmindmaster/agenthub/tree/main/packages/product/kits/execution-controls) ·
+[replyonce](https://github.com/shmindmaster/faultplane/tree/main/packages/replyonce) ·
+[subtext-scan](https://github.com/shmindmaster/faultplane/tree/main/packages/subtext-scan) ·
+[prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards)

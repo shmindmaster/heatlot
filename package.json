@@ -1,7 +1,7 @@
 {
   "name": "heatlot",
   "version": "0.4.3",
-  "description": "Every certificate, checked against the record. AI verification of supplier certificates of conformance and mill test reports at receiving inspection: the AI extracts, deterministic rules decide, every field is cited, and release needs a single-use authorization.",
+  "description": "Stop a supplier cert from talking your AI past a missing test. AI reads CoCs and mill test reports, spec rules decide, every verdict cites page and line.",
   "private": false,
   "type": "module",
   "bin": {
@@ -48,9 +48,10 @@
     "mill-test-report",
     "supplier-quality",
     "as9100",
+    "prompt-injection",
+    "hidden-text",
     "ai-agents",
-    "mcp",
-    "audit-trail"
+    "mcp"
   ],
   "engines": {
     "node": ">=22.13"
