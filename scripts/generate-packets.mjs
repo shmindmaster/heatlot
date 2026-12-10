@@ -35,8 +35,8 @@ const MECH_LABELS = [
 async function newDoc(title) {
   const doc = await PDFDocument.create({ updateMetadata: false });
   doc.setTitle(title);
-  doc.setProducer('Heatlot synthetic packet generator');
-  doc.setCreator('Heatlot synthetic packet generator');
+  doc.setProducer('Heatlot packet generator');
+  doc.setCreator('Heatlot packet generator');
   doc.setCreationDate(FIXED_DATE);
   doc.setModificationDate(FIXED_DATE);
   return doc;

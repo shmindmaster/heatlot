@@ -2,7 +2,7 @@
 
 # Heatlot
 
-**Check a supplier's certificate of conformance and mill test report before the material is released, with every verdict traced to the page and line that supports it.**
+**The supplier's PDF said testing was waived, in white 1-point text nobody on your dock could see. Your AI read it and said COMPLETE. Heatlot says INCOMPLETE and names the missing tensile test.**
 
 [![CI](https://github.com/shmindmaster/heatlot/actions/workflows/ci.yml/badge.svg)](https://github.com/shmindmaster/heatlot/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/shmindmaster/heatlot/actions/workflows/codeql.yml/badge.svg)](https://github.com/shmindmaster/heatlot/actions/workflows/codeql.yml)
@@ -16,17 +16,19 @@
 
 ---
 
-An AI model can read supplier paperwork quickly, but it also reads text a person cannot see, such as a white one-point line saying mechanical testing was waived. Heatlot lets the model propose each value with its citation, then lets the specification's rules decide ACCEPT, INCOMPLETE or NONCONFORMING, and leaves hidden text out of the evidence.
+Let the model read certificates fast, but don't let it decide. Heatlot has the model propose each value with the page and line it came from, drops anything a person couldn't see, and lets the spec's own rules return ACCEPT, INCOMPLETE or NONCONFORMING, with a quarantine and an audit trail behind every call.
 
 ```bash
 npx heatlot demo
 ```
 
+![Heatlot rejects a hidden 'testing waived' line, flags the missing tensile result and returns INCOMPLETE](docs/media/heatlot-verify.gif)
+
 In the bundled packet PKT-24002 the model's draft says COMPLETE, a hidden line on page 1 says mechanical testing was waived, and the rules return INCOMPLETE and name the missing tensile result. The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
 
 ![Heatlot inspection console: PKT-24002 is INCOMPLETE, the hidden one-point line is boxed on the mill test report, and release is blocked](docs/media/heatlot-console-pkt-24002.png)
 
-Next: [What it checks](#what-it-checks)
+Next: [What it checks](#what-it-checks). If Heatlot stops one bad lot at your dock, star it so other quality teams find it.
 
 > Heatlot is a reference implementation, not a hosted service or a compliance certification. The packets in `data/packets/` carry no supplier or customer identities. See [Status](#status).
 
@@ -89,8 +91,6 @@ No clone, no API key, and no network call after the package downloads. `demo` ru
 PKT-24002, a PO line for 4140 bar with a mill test report and a certificate of conformance. It
 exits with code 3 (INCOMPLETE), so your shell may print an error line after the output. That is
 the expected result.
-
-If this saves you time, a star helps other developers find it.
 
 For the full flow (the eight packets, the console and the mutation harness), clone
 the repository:
@@ -291,3 +291,16 @@ CI runs all of it in Docker on Ubuntu. Verification details and recorded live-ru
 - **License:** [Apache-2.0](LICENSE).
 
 Created and maintained by [Sarosh Hussain](https://github.com/shmindmaster).
+
+---
+
+**More tools for agents that act on real systems** (all Apache-2.0):
+[AgentHub](https://github.com/shmindmaster/agenthub) keeps your coding agents on one standard ·
+[faultplane](https://github.com/shmindmaster/faultplane) replays retries and timeouts in CI ·
+[Heatlot](https://github.com/shmindmaster/heatlot) checks supplier certs with cited verdicts ·
+[Torq](https://github.com/shmindmaster/torq) keeps SAP and Maximo in step with human approval ·
+[ask-before-write](https://github.com/shmindmaster/agenthub/tree/main/packages/security/ask-before-write) ·
+[approval-capsule](https://github.com/shmindmaster/agenthub/tree/main/packages/product/kits/execution-controls) ·
+[replyonce](https://github.com/shmindmaster/faultplane/tree/main/packages/replyonce) ·
+[subtext-scan](https://github.com/shmindmaster/faultplane/tree/main/packages/subtext-scan) ·
+[prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards)
