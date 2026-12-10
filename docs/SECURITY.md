@@ -44,7 +44,7 @@ live typed-decision adapters are not live PDF extraction.
 
 ## 1.1 What is being protected
 
-The asset is not the data. The synthetic corpus is worthless. The asset is **the
+The asset is not the data. The generated sample corpus is worthless. The asset is **the
 integrity of a released decision**: when this system publishes a certificate of
 conformance, that certificate must be true, and the record of how it came to be
 released must be intact.

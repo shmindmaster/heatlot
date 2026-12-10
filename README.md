@@ -2,7 +2,13 @@
 
 # Heatlot
 
-### Every guard in Heatlot has a mutation that removes it. 30 patches, 30 caught. Then the model reads your supplier certificates and the specification's rules decide.
+**In the packet that ships with Heatlot, the model's draft says COMPLETE. A hidden line on page 1 says mechanical testing was waived. The rules return INCOMPLETE and name the missing tensile result.**
+
+```bash
+npx heatlot demo
+```
+
+The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
 
 **Heatlot checks supplier certificates of conformance and mill test reports before material is accepted. An AI model reads the paperwork. The specification's rules decide whether the material can be released, and every reason points at the page and line that supports it.**
 
@@ -84,7 +90,7 @@ PKT-24002, a PO line for 4140 bar with a mill test report and a certificate of c
 exits with code 3 (INCOMPLETE), so your shell may print an error line after the output. That is
 the expected result.
 
-For the full flow — the eight production-shaped example packets, the console and the mutation harness — clone
+For the full flow (the eight production-shaped example packets, the console and the mutation harness), clone
 the repository:
 
 ```bash
@@ -209,8 +215,8 @@ GitHub release and the npm publish ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 | Extraction with page and line citations | **Done** with replayed, authored extractions, which the output labels as such; a live model adapter for extraction is planned |
 | Specification rules, verdicts, single-use release, quarantine and NCR | **Done**, CLI `heatlot verify` |
 | HTTP API with a generated OpenAPI 3.1 document and Scalar docs; MCP server | **Done**, `heatlot serve`, `/docs/api` |
-| Inspection console: queue, PDF with cited highlights, rule-by-rule verdict, release, receipt chain | **Done**, `npx heatlot@0.4.0 serve` then http://127.0.0.1:4140 |
-| npm package `heatlot` | **Published** v0.4.0 — `npx heatlot demo` |
+| Inspection console: queue, PDF with cited highlights, rule-by-rule verdict, release, receipt chain | **Done**, `npx heatlot serve` then http://127.0.0.1:4140 |
+| npm package `heatlot` | **Published**, `npx heatlot demo` |
 
 Specification tables are modelled on the shape of public material specifications; no
 specification text is copied.
@@ -222,12 +228,12 @@ is still on the [releases page](https://github.com/shmindmaster/heatlot/releases
 was an earlier reference implementation of the same control layer on a production-shaped example foundry dataset
 (Kestrel Castings, an example company), which remains in this repository. CrewScore and GitPin are retired
 predecessors; their repositories have been removed. CrewScore's safeguard scoring continues as
-[prompt-safeguards](https://github.com/shmindmaster/fakeplane/tree/main/packages/safeguards).
+[prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards).
 
 ## Background research
 
 The premise that a safeguard has to be enforced, not written down, has data behind it. A
-reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/fakeplane/blob/main/packages/safeguards/docs/RESULTS.md),
+reproducible [study of 356 public AI system prompts](https://github.com/shmindmaster/faultplane/blob/main/packages/safeguards/docs/RESULTS.md),
 first published with CrewScore, scored them against 23 published agent controls. It found that 5 of
 the 23 controls matched nothing in any of the 356 prompts. Stating a control in a prompt does
 nothing to enforce it.

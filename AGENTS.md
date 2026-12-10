@@ -3,7 +3,7 @@
 Receiving inspection for supplier certificates and mill test reports. The model
 drafts; software decides. `packages/broker` contains the effect broker.
 `mcp-servers/kestrel-foundry-data` is the read-only data boundary. `mcp-servers/heatlot`
-calls the same routes as the HTTP API. Kestrel Castings is fictional.
+calls the same routes as the HTTP API. Kestrel Castings is an example company.
 
 ## Mission
 
@@ -86,7 +86,7 @@ Codex leads security review and becomes the primary PR reviewer after the transi
 ## Safety
 
 - No real supplier documents, customer names or part numbers anywhere in the
-  repository. Kestrel Castings and its packets are fictional by construction;
+  repository. Kestrel Castings and its packets are invented by construction;
   keep them that way.
 - `data/`, `references/` and `schemas/` are not agent-writable, and no change may
   add an override around the effect broker or the release path.
@@ -96,4 +96,4 @@ Codex leads security review and becomes the primary PR reviewer after the transi
 
 ## Cloud setup
 
-Use the Docker Compose `verify`, `gate`, and `drill` commands above with synthetic fixtures. Leave `HEATLOT_LIVE` and provider credentials unset. Run the same container checks in CI if Docker is unavailable in the cloud task.
+Use the Docker Compose `verify`, `gate`, and `drill` commands above with generated fixtures. Leave `HEATLOT_LIVE` and provider credentials unset. Run the same container checks in CI if Docker is unavailable in the cloud task.

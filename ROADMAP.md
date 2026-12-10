@@ -7,7 +7,7 @@ without turning the repository into a hosted product.
 ## Now
 
 - Keep the offline replay path, full verification suite, mutation harness, and
-  synthetic corpus green on supported Node.js versions.
+  generated sample corpus green on supported Node.js versions.
 - Maintain the published v0.4.0 npm package, CLI, HTTP API, MCP tools and inspection console.
 - Add more adversarial cases around policy parsing, authorization binding, and
   provider-schema differences.
@@ -20,7 +20,7 @@ without turning the repository into a hosted product.
   reference implementation; keep the workspace package private until a separate release is justified.
 - Add live PDF extraction with recorded provenance; inspection currently uses
   authored replay or a deterministic reference reader, not the live typed-decision adapters.
-- Add a second synthetic domain port that demonstrates which parts are reusable
+- Add a second example domain port that demonstrates which parts are reusable
   and which must remain domain-owned.
 - Add an optional external ledger anchor and measure the guarantees it adds.
 

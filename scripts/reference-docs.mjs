@@ -24,7 +24,7 @@ const SERVERS = [
   { name: 'heatlot', md: 'heatlot-mcp-tools.md',
     summary: (n) => `${n} tools over the receiving queue. They call the HTTP API's routes in process, so the MCP and HTTP contracts are one. \`packets.inspect\` appends signed receipts and is the only tool that writes; there is no release tool, because release is an inspector's decision.` },
   { name: 'kestrel-foundry-data', md: 'mcp-tools.md',
-    summary: (n) => `All ${n} tools are read-only lookups over the synthetic Kestrel Castings dataset (the original foundry example).` },
+    summary: (n) => `All ${n} tools are read-only lookups over the generated Kestrel Castings example dataset (the original foundry example).` },
 ].map((s) => ({ ...s, server: path.join(REPO_ROOT, 'mcp-servers', s.name, 'src', 'server.mjs'), catalog: path.join(REPO_ROOT, 'mcp-servers', s.name, 'catalog.json') }));
 const API_MD = path.join(REPO_ROOT, 'docs', 'API.md');
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9 _-]/g, '').replace(/ /g, '-');

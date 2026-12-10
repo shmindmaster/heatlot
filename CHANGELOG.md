@@ -6,7 +6,12 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-10
+
 ### Changed
+- The npm README opens with the COMPLETE vs INCOMPLETE result, links prompt-safeguards in the
+  `shmindmaster/faultplane` repository, and describes the example data plainly as generated
+  examples. No behavior change.
 - The npm release job skips a version already on npm when its contents are identical and
   fails when they differ. The author field links to https://saroshhussain.com.
 

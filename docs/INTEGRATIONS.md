@@ -51,7 +51,7 @@ stored inspection, signed receipts, and a quarantine NCR for non-ACCEPT verdicts
 There is no approve/release tool. Read tools may initialize local broker
 keys/directories; annotations describe their domain effect, not zero filesystem writes.
 
-`kestrel-foundry-data` is read-only over the original synthetic foundry dataset
+`kestrel-foundry-data` is read-only over the original generated foundry dataset
 and requires a checkout (it is not in the root npm package). Complete generated
 tool tables and decision schemas are in [API.md](API.md).
 

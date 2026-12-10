@@ -8,8 +8,8 @@ checks as CI, publishes the GitHub release with `docs/TESTING.md` and
 repository variable `NPM_TRUSTED_PUBLISHING` is `true`.
 
 The npm job uses trusted publishing with a provenance attestation. No npm token is
-stored. The package exists on npm (v0.4.0 first, v0.4.2 current; released versions are tagged,
-for example `v0.4.2`). What remains is the one-time registry setup, which only the npm account
+stored. The package exists on npm (v0.4.0 first, v0.4.3 current; released versions are tagged,
+for example `v0.4.3`). What remains is the one-time registry setup, which only the npm account
 owner can do:
 
 1. On npm (package `heatlot`, Settings, Trusted Publisher), add: GitHub Actions, user
