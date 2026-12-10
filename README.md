@@ -102,7 +102,7 @@ docker compose run --build --rm verify
 docker compose run --rm verify npm run heatlot -- verify data/packets/PKT-24002
 ```
 
-The model draft for this packet is a scripted stand-in for a model that believed the hidden note,
+The model draft for this packet is a scripted extraction from a model that believed the hidden note,
 and it says `COMPLETE`. The rules say otherwise:
 
 ```
