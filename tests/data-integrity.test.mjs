@@ -1,5 +1,5 @@
 /**
- * data-integrity.test.mjs — the synthetic dataset is the ground truth every
+ * data-integrity.test.mjs — the dataset is the ground truth every
  * agent guarantee rests on. These tests prove the index matches disk after
  * canonical LF normalization, and that the baked-in demo truths still hold.
  *

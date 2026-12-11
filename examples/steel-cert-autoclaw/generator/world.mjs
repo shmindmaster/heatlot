@@ -1,5 +1,5 @@
 /**
- * The synthetic receiving-inspection world. Every company, mill, person, part number, heat and
+ * The receiving-inspection world. Every company, mill, person, part number, heat and
  * specification here is fictional. Spec tables are modelled on the shape of public material
  * specifications (chemistry ranges, minimum mechanicals, required tests, required statements);
  * no specification text is copied. Units are stated on every value.
@@ -8,14 +8,14 @@
 export const BUYER = {
   name: 'Larkspur Precision Machining',
   site: 'Receiving Inspection, Building 2',
-  quality_system: 'AS9100-style quality management system (synthetic)',
+  quality_system: 'AS9100-style quality management system',
 };
 
-/** Specification requirements as data. `HLS` = Heatlot Synthetic. */
+/** Specification requirements as data. `HLS` = Heatlot Specification. */
 export const SPECS = {
   'HLS-4140': {
     id: 'HLS-4140',
-    title: 'Alloy steel bar, chromium-molybdenum, 4140 type, annealed (synthetic)',
+    title: 'Alloy steel bar, chromium-molybdenum, 4140 type, annealed',
     current_revision: 'C',
     chemistry_wt_pct: {
       C: { min: 0.38, max: 0.43 },

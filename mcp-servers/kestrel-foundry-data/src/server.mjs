@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * kestrel-foundry-data — READ-ONLY MCP boundary over the synthetic foundry dataset.
+ * kestrel-foundry-data — READ-ONLY MCP boundary over the foundry dataset.
  *
  * This server is the demo's stand-in for the future AWS warehouse + SharePoint estate:
  * agents never read data files directly; they come through these tools. The boundary is

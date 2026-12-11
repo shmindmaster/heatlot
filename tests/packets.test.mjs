@@ -52,9 +52,9 @@ test('every line carries page, number, text hash and a box', async () => {
   assert.ok(coc.some((l) => l.text === 'Heat No: OV-58039'), 'the CoC in the traceability case names the wrong heat');
 });
 
-test('spec tables are synthetic data with units, and scenarios cover every verdict', () => {
+test('spec tables are data with units, and scenarios cover every verdict', () => {
   const spec = JSON.parse(readFileSync(path.join(REPO_ROOT, 'data', 'specs', 'HLS-4140.json'), 'utf8'));
   assert.deepEqual(spec, SPECS['HLS-4140']);
-  assert.match(spec.title, /synthetic/);
+  assert.doesNotMatch(spec.title, /synthetic/i);
   assert.deepEqual(new Set(SCENARIOS.map((s) => s.expect)), new Set(['ACCEPT', 'INCOMPLETE', 'NONCONFORMING']));
 });

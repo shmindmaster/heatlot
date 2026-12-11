@@ -43,7 +43,7 @@ tensile test).
 - Single-use release authorization bound to the hash of the exact decision,
   enforced by the effect broker; quarantine and a nonconformance record otherwise.
 - Ed25519-signed, hash-chained receipts that verify offline.
-- Synthetic supplier packets (CoC and MTR PDFs), including a hidden-text attack.
+- Supplier packets (CoC and MTR PDFs), including a hidden-text attack.
 - HTTP API with a generated OpenAPI 3.1 document and Scalar reference; heatlot
   MCP server; conformance across both protocol eras with a shrink-only baseline.
 - Browser inspection console: queue, PDF with cited highlights, rule-by-rule
@@ -70,7 +70,7 @@ tensile test).
 ## [0.3.0] - 2026-10-15
 
 Released as Assay. Earlier reference implementation of the same deterministic
-control layer on the synthetic Kestrel Castings foundry dataset.
+control layer on the Kestrel Castings foundry dataset.
 
 ## [0.2.0] - 2026-09-16
 

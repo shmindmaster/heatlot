@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * generate-data.mjs — synthetic foundry dataset generator for the heatlot demo.
+ * generate-data.mjs — foundry dataset generator for the heatlot demo.
  *
  * DETERMINISTIC: seeded PRNG, fixed calendar anchor (2026-08-06), no wall-clock reads.
  * Re-running reproduces every byte. Output:
@@ -627,7 +627,7 @@ function main() {
   }
   const index = {
     generated_by: 'scripts/generate-data.mjs',
-    seed: SEED, anchor_date: ANCHOR_TODAY, synthetic: true,
+    seed: SEED, anchor_date: ANCHOR_TODAY,
     counts: { documents: files.size, heat_lots: heats.length, ncrs: ncrs.length, scrap_rows: scrap.length, weeks: WEEK_ENDINGS.length },
     documents,
   };

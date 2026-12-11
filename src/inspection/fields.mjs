@@ -6,7 +6,7 @@
  * The model's draft verdict rides along as evidence; nothing downstream acts on it.
  *
  * `readFields()` is the reference reader. It is how the authored replay fixtures were produced,
- * and it is what an honest extraction of these synthetic layouts looks like. Live model
+ * and it is what an honest extraction of these layouts looks like. Live model
  * extractions are checked against the same citation rules, never against this reader.
  */
 

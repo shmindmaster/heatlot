@@ -60,7 +60,7 @@ foundry generator to add supplier PDFs, and never hand-edit `data/`.
 
 ```
 data/
-├── index.json                     sha256 per document + counts + anchor_date (synthetic:true)
+├── index.json                     sha256 per document + counts + anchor_date
 ├── docs/                          SharePoint-style document tree (markdown)
 │   ├── README.md                  folder guide
 │   ├── heat-lots/HT-4460..4479/   per heat: chemistry-cert, mechanical-test †,

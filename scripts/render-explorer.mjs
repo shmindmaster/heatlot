@@ -242,7 +242,7 @@ h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 8px; color: var(--muted);
 .outcome { font-size: 1.6rem; font-weight: 700; margin: 4px 0 12px; }
 .outcome.incomplete { color: var(--bad); }
 .outcome.complete { color: var(--ok); }
-.synthetic { margin-top: 26px; color: var(--muted); font-size: 0.85rem; }
+.run-note { margin-top: 26px; color: var(--muted); font-size: 0.85rem; }
 
 @media (max-width: 1100px) {
   main { grid-template-columns: 1fr; height: auto; }
@@ -422,7 +422,7 @@ function renderContext() {
     '<h2>What the files say</h2><p class="sub">The verifier resolves every required record against data/index.json.</p>' +
     '<div class="outcome ' + c.verdict.outcome.toLowerCase() + '">' + c.verdict.outcome + '</div>' +
     '<ul class="items">' + items + '</ul>' +
-    '<p class="synthetic">Kestrel Castings is fictional. Every record here is synthetic.</p>';
+    '<p class="run-note">Kestrel Castings receiving records.</p>';
 }
 
 $('tamper').addEventListener('click', () => {

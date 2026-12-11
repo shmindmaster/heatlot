@@ -2,7 +2,6 @@
   "generated_by": "scripts/generate-data.mjs",
   "seed": 20260806,
   "anchor_date": "2026-08-06",
-  "synthetic": true,
   "counts": {
     "documents": 160,
     "heat_lots": 20,

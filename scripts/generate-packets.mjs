@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * npm run generate:packets — write the synthetic inbound supplier packets.
+ * npm run generate:packets — write the inbound supplier packets.
  *
  *   data/packets/<PKT>/mtr.pdf        mill test report (chemistry, mechanicals, statements)
  *   data/packets/<PKT>/coc.pdf        distributor certificate of conformance
@@ -156,7 +156,7 @@ export async function generate() {
   for (const spec of Object.values(SPECS)) {
     writeFileSync(path.join(REPO_ROOT, 'data', 'specs', `${spec.id}.json`), `${JSON.stringify(spec, null, 2)}\n`);
   }
-  const index = { generator: 'scripts/generate-packets.mjs', synthetic: true, packets: [] };
+  const index = { generator: 'scripts/generate-packets.mjs', packets: [] };
   for (const sc of SCENARIOS) {
     const dir = path.join(OUT, sc.packet);
     mkdirSync(dir, { recursive: true });
