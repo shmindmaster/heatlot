@@ -1,6 +1,6 @@
 # 00 — Quality system overview (Kestrel Castings, Ardmore facility)
 
-Synthetic demo dataset. Anchor date: **2026-08-06** (read from `data/index.json` `anchor_date`; never the wall clock). All recency math in this system is relative to it.
+Anchor date: **2026-08-06** (read from `data/index.json` `anchor_date`; never the wall clock). All recency math in this system is relative to it.
 
 ## Plant
 

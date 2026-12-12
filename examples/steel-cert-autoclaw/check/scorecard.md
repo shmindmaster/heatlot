@@ -31,7 +31,7 @@ AutoClaw's verdicts in `autoclaw-output/01-inspection-report.md`, compared with 
 
 ## About Heatlot's run
 
-Heatlot ran with its `reference` provider: a deterministic reader for this synthetic layout, not an AI model. Its rules decided the verdicts. Command, per packet:
+Heatlot ran with its `reference` provider: a deterministic reader for this layout, not an AI model. Its rules decided the verdicts. Command, per packet:
 
 ```
 npx heatlot verify inbound/PKT-31006 --provider reference

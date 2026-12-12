@@ -1,6 +1,5 @@
 {
   "generator": "scripts/generate-packets.mjs",
-  "synthetic": true,
   "packets": [
     {
       "packet": "PKT-24001",

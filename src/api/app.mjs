@@ -206,7 +206,7 @@ export function createApp({ packetsRoot = path.join(REPO_ROOT, 'data', 'packets'
     openapi: '3.1.1',
     info: {
       title: 'Heatlot API', version: VERSION, license: { name: 'Apache-2.0', identifier: 'Apache-2.0' },
-      description: 'Every certificate, checked against the record. Inspect inbound supplier packets (certificate of conformance + mill test report) against the PO and the specification. Every finding is cited to a document line; release needs a single-use authorization bound to the exact decision. Synthetic data only.',
+      description: 'Every certificate, checked against the record. Inspect inbound supplier packets (certificate of conformance + mill test report) against the PO and the specification. Every finding is cited to a document line; release needs a single-use authorization bound to the exact decision.',
     },
     servers: [{ url: 'http://127.0.0.1:4140', description: 'Local' }],
     tags: [

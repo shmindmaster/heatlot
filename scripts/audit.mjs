@@ -9,7 +9,7 @@
  * account of context, decision, verdict, authorization, and effect. It never
  * consults a model, source documents, or the MCP server.
  *
- * --tamper-check copies a synthetic chain into scratch space, flips one byte,
+ * --tamper-check copies a chain into scratch space, flips one byte,
  * re-verifies, and exits 0 only when the break is detected and named.
  * Real ledger files are not written.
  */

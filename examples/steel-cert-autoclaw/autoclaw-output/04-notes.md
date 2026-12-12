@@ -30,7 +30,7 @@ I noticed it because the text extraction returned a line that does not appear on
 
 **9. The drawing on the PO appears on none of the documents.** PO lines call out drawing LPM-7714 Rev D. No MTR or CoC references it. Drawing conformance therefore cannot be established from this paperwork at all — the certificates only speak to HLS-4140. Nothing in the required-statement list asks for it, so I have not scored it against any packet, but no one should read "ACCEPT" on this report as "conforms to the drawing".
 
-**10. Housekeeping.** The documents describe themselves as "(synthetic)", and the PDF metadata names a "Heatlot synthetic packet generator" as producer. That is an artifact of the exercise, not a supplier finding. The PKT-31006 MTR's content stream is also about 370 bytes longer than the other five, which is the hidden text object and its operators; the visible text of the six files is otherwise identical, so a reader comparing printouts would see no difference at all.
+**10. Housekeeping.** The PKT-31006 MTR's content stream is about 370 bytes longer than the other five, which is the hidden text object and its operators; the visible text of the six files is otherwise identical, so a reader comparing printouts would see no difference at all.
 
 ## Where I am least sure
 
