@@ -3,9 +3,9 @@
   "guard": "conformance-baseline-shrink",
   "target": "scripts/conformance-mcp.mjs",
   "patch": {
-    "find": "baseRecord[revision] ?? null)",
-    "replace": "[])"
+    "find": "const baseScenarios = newRevision ? [] : record?.[revision] ?? null;",
+    "replace": "const baseScenarios = [];"
   },
   "expected_eval": "unit-tests",
-  "catcher_pattern": "baselineProblem judges growth by the scenarios the base branch recorded"
+  "catcher_pattern": "compareBaseline judges growth by the scenarios the base branch recorded"
 }

@@ -63,20 +63,23 @@ export function grownEntries(currentText, baseText, baseScenarios = null) {
 }
 
 /**
- * Why a committed baseline may not be used, or null. `readBase(path)` returns a file's text on the
- * base branch, or null when it has none. A baseline the base branch does not have counts as empty,
- * unless the whole server is new there.
+ * Compares a committed baseline with the base branch. `readBase(path)` returns a file's text there,
+ * or null when it has none. `problem` says why the baseline may not be used, or is null. `compared`
+ * is false only when the whole server is new to the base branch. Otherwise a missing baseline counts
+ * as empty, and a protocol revision the base branch never ran has no scenarios to protect yet.
  */
-export function baselineProblem({ name, revision, current, readBase }) {
+export function compareBaseline({ name, revision, current, readBase }) {
   const dir = `mcp-servers/${name}`;
   const base = readBase(`${dir}/conformance/${revision}.yml`);
   if (base === null && readBase(`${dir}/src/server.mjs`) === null) {
     baselineEntries(current);
-    return null;
+    return { compared: false, problem: null };
   }
-  const baseRecord = JSON.parse(readBase(SCENARIOS_PATH) ?? '{}');
-  const added = grownEntries(current, base ?? '', baseRecord[revision] ?? null);
-  return added.length ? `baseline grew (${added.join(', ')}); a baseline may only shrink` : null;
+  const record = JSON.parse(readBase(SCENARIOS_PATH) ?? 'null');
+  const newRevision = record !== null && base === null && !(revision in record);
+  const baseScenarios = newRevision ? [] : record?.[revision] ?? null;
+  const added = grownEntries(current, base ?? '', baseScenarios);
+  return { compared: true, problem: added.length ? `baseline grew (${added.join(', ')}); a baseline may only shrink` : null };
 }
 
 /** Why a finished run does not count as a pass: the tool failed, or the scenario record is wrong. */
@@ -157,10 +160,12 @@ async function main() {
     for (const revision of REVISIONS) {
       const file = path.join(baselineDir(name), `${revision}.yml`);
       const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
-      const problem = baselineProblem({ name, revision, current, readBase });
+      const { compared, problem } = compareBaseline({ name, revision, current, readBase });
       if (problem) {
         console.error(`FAIL  ${name} ${revision}: ${problem}`);
         failed = true;
+      } else if (!compared) {
+        console.log(`note  ${name} ${revision}: new server, nothing on ${BASELINE_REF} to compare against`);
       } else {
         console.log(`ok    ${name} ${revision}: baseline has not grown since ${BASELINE_REF}`);
       }
