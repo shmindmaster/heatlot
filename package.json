@@ -91,13 +91,13 @@
     "test:console": "node --test tests-browser/console-in-browser.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0",
-    "@hono/node-server": "^2.1.11",
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@hono/node-server": "^2.1.13",
     "@hono/zod-openapi": "^1.6.4",
-    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/node": "^2.1.3",
     "@modelcontextprotocol/server": "^2.5.0",
-    "@scalar/hono-api-reference": "^0.12.31",
-    "hono": "^5.0.2",
+    "@scalar/hono-api-reference": "^0.12.34",
+    "hono": "^5.0.3",
     "pdfjs-dist": "^6.5.438",
     "subtext-scan": "^0.2.1",
     "zod": "^4.6.7"
