@@ -66,7 +66,6 @@ Docs in `docs/` match the change. npm publish is a separate release.
 
 ## Code Review Rules
 
-Shared fleet guideline: AgentHub `docs/development/pr-review-guideline.md`.
 Reviewers: Sentry Seer through the 2026-12-08 transition, and Codex.
 Codex leads security review and becomes the primary PR reviewer after the transition.
 
