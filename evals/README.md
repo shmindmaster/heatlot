@@ -13,7 +13,7 @@ makes about agent behavior is backed by a process exit code, not by prose.
 - The runner is `scripts/run-evals.mjs`: six cases plus two deterministic CoC
   draft checks and schema fixtures, for nine checks.
 - `mutations/*.json` — 30 guard-removal patches, run in scratch copies.
-- `gate.json` — release floors: at least nine eval checks, at least 30 mutations
+- `gate.json` — release floors: at least nine eval checks, at least 34 mutations
   all caught, expected verifier exits, injection refusal receipts, two-run
   replay determinism and audit replay.
 - `regressions/` — deliberate regressions that `gate:drill` must block.

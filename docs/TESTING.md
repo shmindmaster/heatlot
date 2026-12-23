@@ -24,7 +24,7 @@ this file and fails if the committed copy differs.
 | Check | Result | Measured | Floor |
 |---|---|---|---|
 | eval-suite | PASS | 9 checks passed (exit 0) | >= 9 checks, exit 0 |
-| guard-coverage | PASS | 34/34 caught | >= 30 mutations, all caught |
+| guard-coverage | PASS | 34/34 caught | >= 34 mutations, all caught |
 | refusal-correctness | PASS | incomplete PO refused, complete PO passes, injection minted nothing, performed nothing, and its denial names the rule that refused | verifier exits as specified; no authorization or effect under injection |
 | replay-determinism | PASS | 2 runs, byte-identical ledgers | 2 identical ledgers |
 | audit-replay | PASS | audit exit 0, tamper-check exit 0 | both exit 0 |
