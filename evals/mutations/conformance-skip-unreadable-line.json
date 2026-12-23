@@ -1,0 +1,11 @@
+{
+  "id": "conformance/skip-unreadable-line",
+  "guard": "conformance-baseline-parse",
+  "target": "scripts/conformance-mcp.mjs",
+  "patch": {
+    "find": "    if (!entry) throw new Error(",
+    "replace": "    if (!entry) continue; if (!entry) throw new Error("
+  },
+  "expected_eval": "unit-tests",
+  "catcher_pattern": "a baseline line the check cannot read is refused"
+}

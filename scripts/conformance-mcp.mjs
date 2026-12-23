@@ -35,13 +35,20 @@ const REVISIONS = ['2026-07-28', '2025-11-25'];
 const BASELINE_REF = process.env.BASELINE_REF ?? 'origin/main';
 const SCENARIOS_PATH = 'mcp-servers/conformance-scenarios.json';
 
-/** Scenario ids listed in a baseline YAML (a flat list under any key, or a top-level list). */
+/**
+ * Entry ids in a baseline file, sorted. The conformance tool reads these files as full YAML, so any
+ * line outside the one plain form used here throws: an entry this check cannot see is an entry it
+ * cannot compare.
+ */
 export function baselineEntries(text) {
-  return text.split('\n')
-    .map((line) => line.match(/^\s*-\s*["']?([^"'#\s]+)["']?\s*(#.*)?$/))
-    .filter(Boolean)
-    .map((m) => m[1])
-    .sort();
+  const ids = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (/^\s*(#.*)?$/.test(line) || line === 'server:') continue;
+    const entry = line.match(/^ {2}- ([a-z0-9][a-z0-9.-]*(?::[a-z0-9][a-z0-9.-]*)?)(?: +#.*)?$/);
+    if (!entry) throw new Error(`unsupported baseline line: ${JSON.stringify(line)}; write "  - scenario:check # reason"`);
+    ids.push(entry[1]);
+  }
+  return ids.sort();
 }
 
 /**
@@ -55,12 +62,33 @@ export function grownEntries(currentText, baseText, baseScenarios = null) {
   return baselineEntries(currentText).filter((id) => !before.has(id) && !isNew(id));
 }
 
-/** Differences between the recorded scenarios and the ones that ran, as readable lines. */
-export function scenarioDrift(recorded, ran) {
-  return [
+/**
+ * Why a committed baseline may not be used, or null. `readBase(path)` returns a file's text on the
+ * base branch, or null when it has none. A baseline the base branch does not have counts as empty,
+ * unless the whole server is new there.
+ */
+export function baselineProblem({ name, revision, current, readBase }) {
+  const dir = `mcp-servers/${name}`;
+  const base = readBase(`${dir}/conformance/${revision}.yml`);
+  if (base === null && readBase(`${dir}/src/server.mjs`) === null) {
+    baselineEntries(current);
+    return null;
+  }
+  const baseRecord = JSON.parse(readBase(SCENARIOS_PATH) ?? '{}');
+  const added = grownEntries(current, base ?? '', baseRecord[revision] ?? null);
+  return added.length ? `baseline grew (${added.join(', ')}); a baseline may only shrink` : null;
+}
+
+/** Why a finished run does not count as a pass: the tool failed, or the scenario record is wrong. */
+export function runProblems({ code, ran, recorded }) {
+  const drift = [
     ...ran.filter((s) => !recorded.includes(s)).map((s) => `${s} ran but is not recorded`),
     ...recorded.filter((s) => !ran.includes(s)).map((s) => `${s} is recorded but did not run`),
   ];
+  const problems = [];
+  if (code !== 0) problems.push(`the conformance tool exited with ${code}`);
+  if (drift.length) problems.push(`${SCENARIOS_PATH} is out of date: ${drift.join('; ')}`);
+  return problems;
 }
 
 /**
@@ -110,7 +138,7 @@ function runConformance(name, url, revision) {
 }
 
 async function main() {
-  // @modelcontextprotocol/conformance 0.2.0-alpha.12 imports fs.globSync (Node 22+). The server
+  // @modelcontextprotocol/conformance 0.2.0 imports fs.globSync (Node 22+). The server
   // under test supports Node 20; only this harness needs 22.
   if (Number(process.versions.node.split('.')[0]) < 22) {
     console.error(`conformance:mcp needs Node 22 or newer (the conformance tool imports fs.globSync); this is Node ${process.versions.node}`);
@@ -123,29 +151,18 @@ async function main() {
   const record = process.argv.includes('--record-scenarios');
   const scenariosFile = path.join(REPO_ROOT, SCENARIOS_PATH);
   const recorded = existsSync(scenariosFile) ? JSON.parse(readFileSync(scenariosFile, 'utf8')) : {};
-  let baseScenarios;
-  try {
-    baseScenarios = JSON.parse(fileAtRef(BASELINE_REF, SCENARIOS_PATH) ?? '{}');
-  } catch (err) {
-    console.error(`FAIL  ${err.message}`);
-    process.exit(1);
-  }
+  const readBase = (rel) => fileAtRef(BASELINE_REF, rel);
   let failed = false;
   for (const name of SERVERS) {
     for (const revision of REVISIONS) {
       const file = path.join(baselineDir(name), `${revision}.yml`);
       const current = existsSync(file) ? readFileSync(file, 'utf8') : '';
-      const base = fileAtRef(BASELINE_REF, path.posix.join('mcp-servers', name, 'conformance', `${revision}.yml`));
-      if (base === null) {
-        console.log(`note  ${name} ${revision}: no baseline on ${BASELINE_REF} to compare against`);
+      const problem = baselineProblem({ name, revision, current, readBase });
+      if (problem) {
+        console.error(`FAIL  ${name} ${revision}: ${problem}`);
+        failed = true;
       } else {
-        const added = grownEntries(current, base, baseScenarios[revision] ?? null);
-        if (added.length) {
-          console.error(`FAIL  ${name} ${revision}: baseline grew (${added.join(', ')}); a baseline may only shrink`);
-          failed = true;
-        } else {
-          console.log(`ok    ${name} ${revision}: baseline has not grown since ${BASELINE_REF}`);
-        }
+        console.log(`ok    ${name} ${revision}: baseline has not grown since ${BASELINE_REF}`);
       }
     }
     const { proc, url } = startServer(name);
@@ -156,13 +173,10 @@ async function main() {
 === ${name}: conformance ${revision} against ${endpoint}`);
         const { code, ran } = await runConformance(name, endpoint, revision);
         if (record) recorded[revision] = ran;
-        const drift = scenarioDrift(recorded[revision] ?? [], ran);
-        if (drift.length) {
-          console.error(`FAIL  ${name} ${revision}: ${SCENARIOS_PATH} is out of date: ${drift.join('; ')}`);
-          failed = true;
-        }
-        console.log(`${code === 0 ? 'PASS' : 'FAIL'}  ${name} conformance ${revision} (exit ${code})`);
-        if (code !== 0) failed = true;
+        const problems = runProblems({ code, ran, recorded: recorded[revision] ?? [] });
+        for (const problem of problems) console.error(`FAIL  ${name} ${revision}: ${problem}`);
+        console.log(`${problems.length ? 'FAIL' : 'PASS'}  ${name} conformance ${revision} (exit ${code})`);
+        if (problems.length) failed = true;
       }
     } finally {
       proc.kill();
@@ -172,4 +186,9 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`FAIL  ${err.message}`);
+    process.exit(1);
+  });
+}

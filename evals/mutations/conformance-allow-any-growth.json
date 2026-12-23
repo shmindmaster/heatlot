@@ -1,0 +1,11 @@
+{
+  "id": "conformance/allow-any-growth",
+  "guard": "conformance-baseline-shrink",
+  "target": "scripts/conformance-mcp.mjs",
+  "patch": {
+    "find": "baseRecord[revision] ?? null)",
+    "replace": "[])"
+  },
+  "expected_eval": "unit-tests",
+  "catcher_pattern": "baselineProblem judges growth by the scenarios the base branch recorded"
+}

@@ -1,10 +1,25 @@
 # Expected conformance failures at MCP 2026-07-28 for kestrel-foundry-data.
-# This baseline may only shrink: npm run conformance:mcp fails if an entry is added relative to
-# origin/main, and the conformance tool fails if an entry here starts passing (stale entry).
+# This baseline may only shrink: npm run conformance:mcp fails if an entry is added for a scenario
+# origin/main already runs, and the conformance tool fails if an entry here starts passing (stale entry).
 # Every entry is a feature the server deliberately does not offer; the wire-schema-valid check in
 # each of these scenarios still passes and is enforced.
 server:
+  - caching:sep-2549-prompts-list-caching-hints # failure: capability not offered (read-only tool server)
+  - caching:sep-2549-resources-list-caching-hints # failure: capability not offered (read-only tool server)
+  - caching:sep-2549-resources-templates-list-caching-hints # failure: capability not offered (read-only tool server)
   - completion-complete:completion-complete # failure: capability not offered (read-only tool server)
+  - input-required-result-basic-elicitation:sep-2322-elicitation-incomplete # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-basic-list-roots:sep-2322-list-roots-incomplete # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-basic-sampling:sep-2322-sampling-incomplete # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-capability-check:sep-2322-respect-client-capabilities # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-ignore-extra-params:sep-2322-ignore-unexpected-params # warning: suite fixture tool (test_*) not part of this server
+  - input-required-result-missing-input-response:sep-2322-missing-response-rerequests # warning: suite fixture tool (test_*) not part of this server
+  - input-required-result-multi-round:sep-2322-multi-round-r1 # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-multiple-input-requests:sep-2322-multiple-inputs-incomplete # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-non-tool-request:sep-2322-non-tool-incomplete # failure: capability not offered (read-only tool server)
+  - input-required-result-request-state:sep-2322-request-state-incomplete # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-result-type:sep-2322-result-type-included # failure: suite fixture tool (test_*) not part of this server
+  - input-required-result-tampered-state:sep-2322-reject-tampered-state # failure: suite fixture tool (test_*) not part of this server
   - prompts-get-embedded-resource:prompts-get-embedded-resource # failure: capability not offered (read-only tool server)
   - prompts-get-simple:prompts-get-simple # failure: capability not offered (read-only tool server)
   - prompts-get-with-args:prompts-get-with-args # failure: capability not offered (read-only tool server)
@@ -14,6 +29,12 @@ server:
   - resources-read-binary:resources-read-binary # failure: capability not offered (read-only tool server)
   - resources-read-text:resources-read-text # failure: capability not offered (read-only tool server)
   - resources-templates-read:resources-templates-read # failure: capability not offered (read-only tool server)
+  - sep-2164-resource-not-found:sep-2164-data-uri # warning: capability not offered (read-only tool server)
+  - sep-2164-resource-not-found:sep-2164-error-code # warning: capability not offered (read-only tool server)
+  - server-stateless:sep-2575-http-server-no-independent-requests-on-stream # failure: suite fixture tool (test_*) not part of this server
+  - server-stateless:sep-2575-missing-capability-http-400 # failure: suite fixture tool (test_*) not part of this server
+  - server-stateless:sep-2575-server-no-log-without-loglevel # failure: suite fixture tool (test_*) not part of this server
+  - server-stateless:sep-2575-server-rejects-undeclared-capability # failure: suite fixture tool (test_*) not part of this server
   - tools-call-audio:tools-call-audio # failure: suite fixture tool (test_*) not part of this server
   - tools-call-embedded-resource:tools-call-embedded-resource # failure: suite fixture tool (test_*) not part of this server
   - tools-call-error:tools-call-error # failure: suite fixture tool (test_*) not part of this server

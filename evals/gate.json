@@ -5,7 +5,7 @@
     "minChecks": 9
   },
   "guardCoverage": {
-    "minMutations": 30,
+    "minMutations": 34,
     "requireAllCaught": true
   },
   "refusalCorrectness": {

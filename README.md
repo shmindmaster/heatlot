@@ -268,7 +268,7 @@ nothing to enforce it.
 | Command | Proves |
 |---|---|
 | `npm test` | Unit tests for the inspection flow, the control layer and `packages/broker` |
-| `npm run evals:mutate` | Every guard can fail: 30/30 mutations caught |
+| `npm run evals:mutate` | Every guard can fail: 34/34 mutations caught |
 | `npm run verify:all` | Everything deterministic, at the expected exit codes |
 | `npm run gate` / `gate:drill` | The release gate holds its floors and blocks each deliberate regression |
 | `npm run docs:openapi -- --check` / `lint:openapi` | The committed OpenAPI 3.1 document is generated from the code, and passes Redocly |

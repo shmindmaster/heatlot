@@ -673,7 +673,7 @@ Applying mutations to a scratch copy means the harness has to copy the repositor
 and restore cleanly on failure. That is slower than in-place patching and worth
 it: in-place patching that dies mid-run leaves a sabotaged working tree.
 
-Thirty mutations is a floor, not a target. The number in the output is honest about
+Thirty-four mutations is a floor, not a target. The number in the output is honest about
 what is covered, not a score.
 
 # 4. Replay by default, live calls opt-in

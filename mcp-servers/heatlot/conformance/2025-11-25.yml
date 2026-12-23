@@ -1,6 +1,6 @@
 # Expected conformance failures at MCP 2025-11-25 for the heatlot server.
-# This baseline may only shrink: npm run conformance:mcp fails if an entry is added relative to
-# origin/main, and the conformance tool fails if an entry here starts passing (stale entry).
+# This baseline may only shrink: npm run conformance:mcp fails if an entry is added for a scenario
+# origin/main already runs, and the conformance tool fails if an entry here starts passing (stale entry).
 # Every entry is a feature the server deliberately does not offer; the wire-schema-valid check in
 # each of these scenarios still passes and is enforced.
 server:
