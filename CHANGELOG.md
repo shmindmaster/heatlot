@@ -6,6 +6,12 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- MCP conformance runs on `@modelcontextprotocol/conformance` 0.2.0, which adds 17 scenarios at
+  revision 2026-07-28.
+- Both MCP servers declare `tools.listChanged: false`. Their tool lists are fixed for a release and
+  they never send change notifications.
+
 ### Fixed
 - The shrink-only check on the MCP conformance baselines runs in CI again. In Docker, git refused
   to read the checkout and the check passed without comparing anything. A base that cannot be

@@ -44,7 +44,8 @@ const READ = { readOnlyHint: true, idempotentHint: true, destructiveHint: false,
 export function createServer() {
   const server = new McpServer(
     { name: 'heatlot', version: VERSION },
-    { cacheHints: { 'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' }, 'server/discover': { ttlMs: 3_600_000, cacheScope: 'public' } } },
+    // The tool list is fixed for a release; the SDK would otherwise advertise change notifications.
+    { capabilities: { tools: { listChanged: false } }, cacheHints: { 'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' }, 'server/discover': { ttlMs: 3_600_000, cacheScope: 'public' } } },
   );
 
   server.registerTool('packets.list', {

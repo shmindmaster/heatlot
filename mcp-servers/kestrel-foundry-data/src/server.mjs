@@ -84,7 +84,8 @@ function createServer() {
   const listHint = { ttlMs: 3_600_000, cacheScope: 'public' };
   const server = new McpServer(
     { name: 'kestrel-foundry-data', version: PRODUCT_VERSION },
-    { cacheHints: { 'tools/list': listHint, 'server/discover': listHint } },
+    // The SDK would otherwise advertise change notifications this fixed catalogue never sends.
+    { capabilities: { tools: { listChanged: false } }, cacheHints: { 'tools/list': listHint, 'server/discover': listHint } },
   );
 
   const tool = (name, config, handler) =>
