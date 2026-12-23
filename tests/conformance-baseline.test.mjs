@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { baselineEntries, baselineProblem, fileAtRef, grownEntries, runProblems } from '../scripts/conformance-mcp.mjs';
+import { baselineEntries, compareBaseline, fileAtRef, grownEntries, runProblems } from '../scripts/conformance-mcp.mjs';
 
 const BASE = [
   '# expected failures',
@@ -51,20 +51,26 @@ test('a baseline line the check cannot read is refused, not skipped', () => {
   }
 });
 
-test('baselineProblem judges growth by the scenarios the base branch recorded', () => {
+test('compareBaseline judges growth by the scenarios the base branch recorded', () => {
   const base = {
     'mcp-servers/demo/src/server.mjs': '',
     'mcp-servers/demo/conformance/r1.yml': BASE,
     'mcp-servers/conformance-scenarios.json': JSON.stringify({ r1: ['prompts-list', 'resources-list', 'tools-list'] }),
   };
-  const check = (current, files = base) => baselineProblem({ name: 'demo', revision: 'r1', current, readBase: (rel) => files[rel] ?? null });
+  const compare = (current, files = base, revision = 'r1') => compareBaseline({ name: 'demo', revision, current, readBase: (rel) => files[rel] ?? null });
+  const check = (...args) => compare(...args).problem;
   const regression = `${BASE}  - tools-list:tools-list # regression\n`;
   assert.equal(check(BASE), null);
   assert.equal(check(`${BASE}  - caching:prompts-hint # new scenario\n`), null);
   assert.match(check(regression), /baseline grew \(tools-list:tools-list\)/);
   const { 'mcp-servers/demo/conformance/r1.yml': _, ...withoutBaseline } = base;
   assert.match(check(regression, withoutBaseline), /baseline grew/, 'a deleted baseline cannot come back with old scenarios');
-  assert.equal(check(regression, {}), null, 'a server new to the base branch starts its own baseline');
+  const { 'mcp-servers/conformance-scenarios.json': __, ...withoutRecord } = base;
+  assert.match(check(`${BASE}  - caching:prompts-hint # x\n`, withoutRecord), /baseline grew/, 'no record on the base branch: nothing may be added');
+  assert.deepEqual(compare(regression, base, 'r2'), { compared: true, problem: null }, 'a protocol revision new to the base branch starts its own baseline');
+  assert.match(check('server:\n  - tools-list # whole scenario\n', base, 'r2'), /baseline grew/, 'even then, only single checks may be listed');
+  assert.match(check(regression, { ...base, 'mcp-servers/conformance-scenarios.json': '{}' }), /baseline grew/, 'a revision with a baseline is not new, even if its record is gone');
+  assert.deepEqual(compare(regression, {}), { compared: false, problem: null }, 'a new server is reported as not compared');
 });
 
 test('the base is read from a checkout owned by another user, and an unreadable ref throws', () => {
