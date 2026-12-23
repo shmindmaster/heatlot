@@ -28,6 +28,8 @@ jobs:
       - run: docker compose run --rm reference
       - run: docker compose run --rm openapi
       - run: docker compose run --rm lint
+      - name: Fetch main for the conformance baseline shrink check
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
       - run: docker compose run --rm conformance
       - run: docker compose run --rm browser
       - run: docker compose run --rm console

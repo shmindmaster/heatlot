@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { baselineEntries, fileAtRef, grownEntries, scenarioDrift } from '../scripts/conformance-mcp.mjs';
+import { baselineEntries, baselineProblem, fileAtRef, grownEntries, runProblems } from '../scripts/conformance-mcp.mjs';
 
 const BASE = [
   '# expected failures',
@@ -36,9 +36,35 @@ test('an entry may be added only for a scenario the base branch never ran', () =
   assert.deepEqual(grownEntries(grown, BASE), ['brand-new', 'caching:prompts-hint', 'tools-list:tools-list'], 'no record on the base branch: nothing may be added');
 });
 
-test('scenarioDrift names scenarios missing from the record and from the run', () => {
-  assert.deepEqual(scenarioDrift(['ping'], ['ping']), []);
-  assert.deepEqual(scenarioDrift(['ping', 'gone'], ['ping', 'caching']), ['caching ran but is not recorded', 'gone is recorded but did not run']);
+test('a run fails on a tool failure and on a scenario record that does not match', () => {
+  assert.deepEqual(runProblems({ code: 0, ran: ['ping'], recorded: ['ping'] }), []);
+  assert.deepEqual(runProblems({ code: 1, ran: ['ping'], recorded: ['ping'] }), ['the conformance tool exited with 1']);
+  const drift = runProblems({ code: 0, ran: ['ping', 'caching'], recorded: ['ping', 'gone'] });
+  assert.equal(drift.length, 1);
+  assert.match(drift[0], /caching ran but is not recorded; gone is recorded but did not run/);
+});
+
+test('a baseline line the check cannot read is refused, not skipped', () => {
+  assert.deepEqual(baselineEntries(BASE.replaceAll('\n', '\r\n')), baselineEntries(BASE));
+  for (const line of ['  - !!str tools-list:tools-list # x', '  -\n    tools-list:tools-list', 'server: [tools-list:tools-list]', '  - "tools-list:tools-list"', '- tools-list:tools-list', '  - &a tools-list']) {
+    assert.throws(() => baselineEntries(`${BASE}${line}\n`), /unsupported baseline line/, line);
+  }
+});
+
+test('baselineProblem judges growth by the scenarios the base branch recorded', () => {
+  const base = {
+    'mcp-servers/demo/src/server.mjs': '',
+    'mcp-servers/demo/conformance/r1.yml': BASE,
+    'mcp-servers/conformance-scenarios.json': JSON.stringify({ r1: ['prompts-list', 'resources-list', 'tools-list'] }),
+  };
+  const check = (current, files = base) => baselineProblem({ name: 'demo', revision: 'r1', current, readBase: (rel) => files[rel] ?? null });
+  const regression = `${BASE}  - tools-list:tools-list # regression\n`;
+  assert.equal(check(BASE), null);
+  assert.equal(check(`${BASE}  - caching:prompts-hint # new scenario\n`), null);
+  assert.match(check(regression), /baseline grew \(tools-list:tools-list\)/);
+  const { 'mcp-servers/demo/conformance/r1.yml': _, ...withoutBaseline } = base;
+  assert.match(check(regression, withoutBaseline), /baseline grew/, 'a deleted baseline cannot come back with old scenarios');
+  assert.equal(check(regression, {}), null, 'a server new to the base branch starts its own baseline');
 });
 
 test('the base is read from a checkout owned by another user, and an unreadable ref throws', () => {

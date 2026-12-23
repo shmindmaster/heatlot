@@ -1,0 +1,11 @@
+{
+  "id": "conformance/ignore-unreadable-base",
+  "guard": "conformance-baseline-base",
+  "target": "scripts/conformance-mcp.mjs",
+  "patch": {
+    "find": "    throw new Error(`cannot read ${ref}",
+    "replace": "    return null; throw new Error(`cannot read ${ref}"
+  },
+  "expected_eval": "unit-tests",
+  "catcher_pattern": "an unreadable ref throws"
+}

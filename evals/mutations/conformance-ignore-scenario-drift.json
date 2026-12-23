@@ -1,0 +1,11 @@
+{
+  "id": "conformance/ignore-scenario-drift",
+  "guard": "conformance-scenario-record",
+  "target": "scripts/conformance-mcp.mjs",
+  "patch": {
+    "find": "  if (drift.length) problems",
+    "replace": "  if (false) problems"
+  },
+  "expected_eval": "unit-tests",
+  "catcher_pattern": "a run fails on a tool failure and on a scenario record"
+}
