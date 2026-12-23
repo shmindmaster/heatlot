@@ -6,6 +6,11 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- The shrink-only check on the MCP conformance baselines runs in CI again. In Docker, git refused
+  to read the checkout and the check passed without comparing anything. A base that cannot be
+  read now fails the run.
+
 ## [0.4.3] - 2026-12-10
 
 ### Changed
