@@ -6,7 +6,13 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-23
+
 ### Changed
+- Runtime dependencies updated, including hono 5, subtext-scan 0.2, `@modelcontextprotocol/server`
+  2.5 and `@anthropic-ai/sdk` 1.23.
+- The bundled example packets, the README and the package description are reworded. The packet
+  PDFs were regenerated, so their hashes differ from 0.4.3.
 - MCP conformance runs on `@modelcontextprotocol/conformance` 0.2.0, which adds 17 scenarios at
   revision 2026-07-28.
 - Both MCP servers declare `tools.listChanged: false`. Their tool lists are fixed for a release and

@@ -11,15 +11,15 @@ Tag the current head of `main`. The conformance step compares its baselines with
 when the workflow runs, so an older commit fails if `main` has since removed a baseline entry.
 
 The npm job uses trusted publishing with a provenance attestation. No npm token is
-stored. The package exists on npm (v0.4.0 first, v0.4.3 current; released versions are tagged,
-for example `v0.4.3`). What remains is the one-time registry setup, which only the npm account
-owner can do:
+stored. Trusted publishing is set up and has published since v0.4.3. If it ever has to be set up
+again, only the npm account owner can do it:
 
 1. On npm (package `heatlot`, Settings, Trusted Publisher), add: GitHub Actions, user
    `shmindmaster`, repository `heatlot`, workflow filename `release.yml`, no environment.
 2. Set the repository variable `NPM_TRUSTED_PUBLISHING` to `true`.
 
-After that, bump `version` in `package.json`, merge, and tag
+To release, bump `version` in `package.json`, `package-lock.json` and `docs/api/openapi.json`,
+date the changelog entry, merge, and tag
 `git tag -a vX.Y.Z -m "Heatlot X.Y.Z"`. The published check is
 `npx heatlot@X.Y.Z demo`, which exits 3 and names the missing tensile test.
 

@@ -1,6 +1,6 @@
 {
   "name": "heatlot",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Stop a supplier cert from talking your AI past a missing test. AI reads CoCs and mill test reports, spec rules decide, every verdict cites page and line.",
   "private": false,
   "type": "module",
