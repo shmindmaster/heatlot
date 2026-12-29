@@ -127,7 +127,7 @@ A single demonstration command runs the hidden-note packet from start to finish.
 | PKT-24006 | The mercury-free statement is missing | INCOMPLETE |
 | PKT-24007 | A clean delivery laid out like an old scan | ACCEPT |
 
-Three of the eight pass. That matters. A checker that only says no is easy to build and useless to own.
+Three of the eight pass, two are nonconforming and three are incomplete. That mix matters. A checker that only says no is easy to build and useless to own.
 
 ## Coming next
 
