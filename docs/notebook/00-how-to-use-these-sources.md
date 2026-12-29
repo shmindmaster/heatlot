@@ -8,7 +8,7 @@ Heatlot is a working product built by Sarosh Hussain. All examples use made-up d
 
 - **Receiving inspectors and quality managers.** They care about missing tests and a clear reason for every hold.
 - **Shop owners.** They care about parts made from the right metal.
-- **Engineers and hiring managers.** They care about how to use AI near a decision that has consequences.
+- **Engineers.** They care about how to use AI near a decision that has consequences.
 - **General audience.** The story of one hidden sentence.
 
 ## Tone
@@ -46,7 +46,7 @@ Plain and exact, like a good inspector. Explain a trade term once, then use it.
 2. **Explainer video, whiteboard style, quality managers.** "Explain the three verdicts using one steel bar. Draw paper and stamps, not app screens."
 3. **Immersive audio, AI engineers.** "Discuss why the model drafts and software decides. Spend most of the time on evidence and release."
 4. **Brief audio, shop owners.** "In two minutes, explain what goes wrong when nobody reads the test report closely."
-5. **Slide deck, hiring managers.** "Present Heatlot as an engineering case study: citation checks, rules, one-use approval and signed receipts."
+5. **Slide deck, engineers.** "Present Heatlot as an engineering case study: citation checks, rules, one-use approval and signed receipts."
 6. **Infographic, receiving teams.** "Show the path from two PDFs to accept, incomplete or nonconforming. Use words, not invented figures."
 7. **Comic, general audience.** "An inspector, an eager robot assistant and a stubborn rulebook meet a certificate with a secret."
 8. **Quiz, new inspectors.** "Test which verdict fits each problem: missing test, wrong revision, swapped heat number, manganese too high."
