@@ -7,6 +7,16 @@ tags: [architecture, operations]
 
 # heatlot repository map
 
+## From supplier report to lot verdict
+
+Trace each required test from the incoming certificate through extraction to the applicable rule. Keep the extracted value, unit and source location together so the verdict can be reproduced without a drafting model.
+
+### How to verify the change
+
+Check a missing measurement, a conflicting unit and hidden text. Inspect the rule result before reading the explanation. A draft cannot waive a missing required test.
+
+[Implementation and test locations](source-index.md)
+
 Follow a supplier document from extraction through rule evaluation to a lot verdict. Verify how the engine treats missing tests and hidden text. The drafting agent cannot waive a required check.
 
 ## Source guide
