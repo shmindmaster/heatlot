@@ -8,7 +8,7 @@ without turning the repository into a hosted product.
 
 - Keep the offline replay path, full verification suite, mutation harness, and
   generated sample corpus green on supported Node.js versions.
-- Maintain the published v0.4.0 npm package, CLI, HTTP API, MCP tools and inspection console.
+- Maintain the published npm package, CLI, HTTP API, MCP tools and inspection console.
 - Add more adversarial cases around policy parsing, authorization binding, and
   provider-schema differences.
 - Keep the release gate's floors (`evals/gate.json`) rising with the suite; the
