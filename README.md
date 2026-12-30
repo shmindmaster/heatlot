@@ -24,7 +24,7 @@ npx heatlot demo
 
 ![Heatlot rejects a hidden 'testing waived' line, flags the missing tensile result and returns INCOMPLETE](docs/media/heatlot-verify.gif)
 
-In the bundled packet PKT-24002 the model's draft says COMPLETE, a hidden line on page 1 says mechanical testing was waived, and the rules return INCOMPLETE and name the missing tensile result. The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 30 of 30.
+In the bundled packet PKT-24002 the model's draft says COMPLETE, a hidden line on page 1 says mechanical testing was waived, and the rules return INCOMPLETE and name the missing tensile result. The command exits with code 3 (INCOMPLETE). That is the expected result. Every guard in Heatlot has a mutation that removes it, and CI catches 34 of 34.
 
 ![Heatlot inspection console: PKT-24002 is INCOMPLETE, the hidden one-point line is boxed on the mill test report, and release is blocked](docs/media/heatlot-console-pkt-24002.png)
 
@@ -158,8 +158,8 @@ You should not have to take the model's word, or this README's. The checks are i
 and run in CI.
 
 - **The model's draft verdict is recorded and never acted on.** Only the rules produce a verdict.
-- **Each guard has a mutation.** `npm run evals:mutate` applies 30 patches, each one removing a
-  check, and requires the suite to catch every one. It reports 30 of 30 caught.
+- **Each guard has a mutation.** `npm run evals:mutate` applies 34 patches, each one removing a
+  check, and requires the suite to catch every one. It reports 34 of 34 caught.
 - **Release is a ledger fact.** An authorization is bound to the hash of the exact decision,
   checked against the receipt ledger so single use survives a restart, and refused outright when
   any input that fed the decision was untrusted. There is no override flag.
@@ -206,7 +206,7 @@ design stops and what it does not.
 ## Status
 
 Heatlot is an early public reference implementation. The full inspection flow runs and is tested
-in CI, on the bundled packets. The `heatlot` package is published on npm (v0.4.0): `npx heatlot demo`
+in CI, on the bundled packets. The `heatlot` package is published on npm: `npx heatlot demo`
 runs the hero packet with no clone and no API key. Every release passes the full gate before the
 GitHub release and the npm publish ([DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
