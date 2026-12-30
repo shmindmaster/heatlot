@@ -20,7 +20,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Delivery | 5 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) · [`.github/workflows/codeql.yml`](../.github/workflows/codeql.yml) · [`.github/workflows/release.yml`](../.github/workflows/release.yml) · [`.github/workflows/openwiki-index.yml`](../.github/workflows/openwiki-index.yml) · [`.github/workflows/copilot-setup-steps.yml`](../.github/workflows/copilot-setup-steps.yml) | `2e1ced5ece9fd698` |
+| Delivery | 5 | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) · [`.github/workflows/codeql.yml`](../.github/workflows/codeql.yml) · [`.github/workflows/release.yml`](../.github/workflows/release.yml) · [`.github/workflows/openwiki-index.yml`](../.github/workflows/openwiki-index.yml) · [`.github/workflows/copilot-setup-steps.yml`](../.github/workflows/copilot-setup-steps.yml) | `5fc8b3c38e156aa7` |
 | Documentation | 1 | [`.github/pull_request_template.md`](../.github/pull_request_template.md) | `59e31fd9f43928c7` |
 | Implementation | 1 | [`.github/openwiki_index.py`](../.github/openwiki_index.py) | `d1e63ef75600a2ea` |
 
@@ -28,7 +28,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `5681cf1203fa5883` |
+| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `2a3132ceda847170` |
 | Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `3ffe8c33785977cc` |
 
 ## bin
