@@ -1,43 +1,32 @@
 ---
 type: overview
 title: "heatlot repository map"
-description: "Source navigation, workflow boundaries and checks for heatlot."
-tags: [architecture, operations]
+description: "What Heatlot is, the applications in this repository and where each behaviour lives."
+tags: [architecture]
 ---
 
 # heatlot repository map
 
-## From supplier report to lot verdict
+Heatlot is receiving inspection for supplier certificates of conformance and mill test reports. A model (or an authored replay of one) proposes cited values; code admits only what a visible line says; specification rules compute ACCEPT, INCOMPLETE or NONCONFORMING; release needs a single-use authorization. It runs locally. There is no hosted service.
 
-Trace each required test from the incoming certificate through extraction to the applicable rule. Keep the extracted value, unit and source location together so the verdict can be reproduced without a drafting model.
+## Applications
 
-### How to verify the change
+| Application | Entry point |
+| --- | --- |
+| CLI `heatlot` (npm) | [bin/heatlot.mjs](../bin/heatlot.mjs) |
+| HTTP API and inspection console | [src/api/app.mjs](../src/api/app.mjs), [console](../console/index.html) |
+| `heatlot` MCP server | [mcp-servers/heatlot](../mcp-servers/heatlot/src/server.mjs) |
+| `kestrel-foundry-data` MCP server (read only) | [mcp-servers/kestrel-foundry-data](../mcp-servers/kestrel-foundry-data/src/server.mjs) |
+| Effect broker and `heatlot-broker` CLI | [packages/broker](../packages/broker/src/broker.mjs) |
+| Foundry control-layer example (the earlier product) | [src/effects](../src/effects/broker.mjs), [src/context](../src/context/assembler.mjs), [src/providers](../src/providers/index.mjs) |
+| Worked example packet set | [examples/steel-cert-autoclaw](../examples/steel-cert-autoclaw/README.md) |
 
-Check a missing measurement, a conflicting unit and hidden text. Inspect the rule result before reading the explanation. A draft cannot waive a missing required test.
+Two separate stacks share this repository. Packet inspection uses `packages/broker` and signed receipts under `.heatlot/`. The foundry example uses `src/effects`, `policy/policy.json` and an unsigned hash chain under `ledger/`.
 
-[Implementation and test locations](source-index.md)
+## Start here
 
-Follow a supplier document from extraction through rule evaluation to a lot verdict. Verify how the engine treats missing tests and hidden text. The drafting agent cannot waive a required check.
+1. [Packet inspection and release](workflows/inspection.md)
+2. [Access controls](security/access-controls.md)
+3. [Verification](operations/verification.md)
 
-## Source guide
-
-[README](../README.md) · [Engineering instructions](../AGENTS.md)
-
-- [What it does](../README.md#L35)
-- [What it checks](../README.md#L57)
-- [Try it](../README.md#L82)
-- [Why the verdict can be trusted](../README.md#L155)
-- [The agent drafts. Software decides.](../README.md#L173)
-- [Status](../README.md#L206)
-- [Background research](../README.md#L235)
-- [Limits](../README.md#L243)
-- [Verification](../README.md#L266)
-- [Contributing, security and license](../README.md#L283)
-
-## Root scripts
-
-[package.json](../package.json) defines `test`. Check the script definitions and prerequisites before running them.
-
-## Evidence
-
-Mapped on 2026-12-29 from README blob `a16399dfb6b3a58cfd1f8702b7a052f64e6c0fe9` and package manifest blob `189fc3046d0fd64a768a576562b950f7e15129c7`. This guide describes repository documentation. Verify implementation and deployment separately.
+[README](../README.md) · [AGENTS](../AGENTS.md) · [docs index](../docs/README.md) · [source and test index](source-index.md)

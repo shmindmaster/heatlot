@@ -17,7 +17,7 @@ extraction. Leave live flags and credentials unset for all offline checks.
 
 ## HTTP and console
 
-`npx heatlot@0.4.0 serve` binds to `127.0.0.1:4140`, serves the static console
+`npx heatlot serve` binds to `127.0.0.1:4140`, serves the static console
 from `console/` at `/`, Scalar at `/docs/api`, and OpenAPI 3.1 at `/openapi.json`.
 The committed contract is [api/openapi.json](api/openapi.json); route declarations
 are in `src/api/app.mjs`. No console build step is needed. See

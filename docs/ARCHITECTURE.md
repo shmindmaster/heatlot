@@ -163,8 +163,8 @@ model that cannot produce a valid object fails rather than looping.
 
 **What it is.** `policy/policy.json` is the only place permissions, write
 boundaries and tripwires live. `hooks/publish-gate.mjs` reads it and enforces the
-write boundary as a PreToolUse hook, failing closed if the policy is missing or
-malformed.
+write boundary when run as a PreToolUse hook, failing closed if the policy is missing or
+malformed. The repository does not register the hook with any harness.
 
 Two tripwires:
 
@@ -172,7 +172,8 @@ Two tripwires:
   `untrusted` and writes a `tripwire_fired` receipt. The text is **not** stripped.
   Stripping produces an agent that appears to have reasoned over clean input;
   labelling keeps the attempt visible and lets S5 refuse anything downstream of it.
-- **Output.** A completeness claim citing no record paths never reaches the broker.
+- **Output.** The policy declares that a completeness claim must cite record paths.
+  Nothing enforces this rule; `scripts/policy-explain.mjs` only prints it.
 
 **How to drive it.**
 
@@ -319,7 +320,7 @@ ten read-only tools, prunes its outputs, hash-verifies `get_document` against
 on the server at all — writing is an effect, and effects go through S5.
 
 The server is built on the MCP TypeScript SDK v2 (`@modelcontextprotocol/server`
-2.3.1, spec revision 2026-07-28) over stdio, with zod 4 as the single schema
+spec revision 2026-07-28) over stdio, with zod 4 as the single schema
 library. Every tool carries `readOnlyHint`, `idempotentHint`, `destructiveHint:
 false` and `openWorldHint: false` annotations and an `outputSchema`; results
 return typed `structuredContent` that the SDK validates before it leaves the

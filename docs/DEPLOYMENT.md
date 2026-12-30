@@ -3,7 +3,7 @@
 There is no hosted application. Release procedure is a `v<version>` tag on a
 reviewed commit on `main`; the workflow triggers on any pushed `v*` tag and does
 not itself check ancestry. `.github/workflows/release.yml` runs the Compose
-checks as CI, publishes the GitHub release with `docs/TESTING.md` and
+checks (without CI's fuzz, smoke and OpenAPI breaking-change steps), publishes the GitHub release with `docs/TESTING.md` and
 `reports/eval-gate/report.json`, and publishes the npm package only when the
 repository variable `NPM_TRUSTED_PUBLISHING` is `true`.
 
