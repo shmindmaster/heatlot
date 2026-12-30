@@ -29,7 +29,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `5681cf1203fa5883` |
-| Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `d7a3aade1f3fce03` |
+| Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `3ffe8c33785977cc` |
 
 ## bin
 
@@ -53,8 +53,8 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 16 | [`docs/API.md`](../docs/API.md) · [`docs/DATA.md`](../docs/DATA.md) · [`docs/PRODUCT.md`](../docs/PRODUCT.md) · [`docs/TESTING.md`](../docs/TESTING.md) · [`docs/SECURITY.md`](../docs/SECURITY.md) | `fa81460be853b649` |
-| Operations | 2 | [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) · [`docs/runbooks/false-refusal.md`](../docs/runbooks/false-refusal.md) | `af70d6ec656c53bf` |
+| Documentation | 16 | [`docs/API.md`](../docs/API.md) · [`docs/DATA.md`](../docs/DATA.md) · [`docs/PRODUCT.md`](../docs/PRODUCT.md) · [`docs/TESTING.md`](../docs/TESTING.md) · [`docs/SECURITY.md`](../docs/SECURITY.md) | `3248cb18b7c4f26d` |
+| Operations | 2 | [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) · [`docs/runbooks/false-refusal.md`](../docs/runbooks/false-refusal.md) | `3df0922bbf5587b8` |
 | Project files | 6 | [`docs/README.md`](../docs/README.md) · [`docs/product/README.md`](../docs/product/README.md) · [`docs/runbooks/README.md`](../docs/runbooks/README.md) · [`docs/development/README.md`](../docs/development/README.md) · [`docs/architecture/README.md`](../docs/architecture/README.md) | `cd04ef645139716e` |
 
 ## evals
