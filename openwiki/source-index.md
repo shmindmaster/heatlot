@@ -28,8 +28,8 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `2a3132ceda847170` |
-| Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `3ffe8c33785977cc` |
+| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `d06900e397170ef7` |
+| Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `eb9963fd150a64a6` |
 
 ## bin
 
@@ -41,7 +41,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 5 | [`console/app.js`](../console/app.js) · [`console/index.html`](../console/index.html) · [`console/words.js`](../console/words.js) · [`console/pdfview.js`](../console/pdfview.js) · [`console/styles.css`](../console/styles.css) | `5d39a984ec60f5dd` |
+| Implementation | 5 | [`console/app.js`](../console/app.js) · [`console/index.html`](../console/index.html) · [`console/words.js`](../console/words.js) · [`console/pdfview.js`](../console/pdfview.js) · [`console/styles.css`](../console/styles.css) | `df93b6bcd94095d6` |
 
 ## context
 
@@ -53,7 +53,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 16 | [`docs/API.md`](../docs/API.md) · [`docs/DATA.md`](../docs/DATA.md) · [`docs/PRODUCT.md`](../docs/PRODUCT.md) · [`docs/TESTING.md`](../docs/TESTING.md) · [`docs/SECURITY.md`](../docs/SECURITY.md) | `3248cb18b7c4f26d` |
+| Documentation | 16 | [`docs/API.md`](../docs/API.md) · [`docs/DATA.md`](../docs/DATA.md) · [`docs/PRODUCT.md`](../docs/PRODUCT.md) · [`docs/TESTING.md`](../docs/TESTING.md) · [`docs/SECURITY.md`](../docs/SECURITY.md) | `980fe335a0177cd2` |
 | Operations | 2 | [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) · [`docs/runbooks/false-refusal.md`](../docs/runbooks/false-refusal.md) | `3df0922bbf5587b8` |
 | Project files | 6 | [`docs/README.md`](../docs/README.md) · [`docs/product/README.md`](../docs/product/README.md) · [`docs/runbooks/README.md`](../docs/runbooks/README.md) · [`docs/development/README.md`](../docs/development/README.md) · [`docs/architecture/README.md`](../docs/architecture/README.md) | `cd04ef645139716e` |
 
@@ -61,7 +61,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Project files | 1 | [`evals/README.md`](../evals/README.md) | `05e64b0945835bab` |
+| Project files | 1 | [`evals/README.md`](../evals/README.md) | `32ec2d70b7cf9800` |
 
 ## examples
 
@@ -119,7 +119,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Access | 1 | [`src/effects/authorization.mjs`](../src/effects/authorization.mjs) | `cc58b27bdf165992` |
-| Implementation | 15 | [`src/ledger/index.mjs`](../src/ledger/index.mjs) · [`src/providers/index.mjs`](../src/providers/index.mjs) · [`src/effects/broker.mjs`](../src/effects/broker.mjs) · [`src/explorer/chain.mjs`](../src/explorer/chain.mjs) · [`src/inspection/cite.mjs`](../src/inspection/cite.mjs) | `e6205342dfd34150` |
+| Implementation | 15 | [`src/ledger/index.mjs`](../src/ledger/index.mjs) · [`src/providers/index.mjs`](../src/providers/index.mjs) · [`src/effects/broker.mjs`](../src/effects/broker.mjs) · [`src/explorer/chain.mjs`](../src/explorer/chain.mjs) · [`src/inspection/cite.mjs`](../src/inspection/cite.mjs) | `2a10bee057dc8944` |
 | Interfaces | 1 | [`src/api/app.mjs`](../src/api/app.mjs) | `f69df9504d98d8de` |
 | Models | 4 | [`src/providers/openai.mjs`](../src/providers/openai.mjs) · [`src/providers/anthropic.mjs`](../src/providers/anthropic.mjs) · [`src/providers/openai-live.mjs`](../src/providers/openai-live.mjs) · [`src/providers/anthropic-live.mjs`](../src/providers/anthropic-live.mjs) | `7d543cdfbe689456` |
 | Project files | 1 | [`src/AGENTS.md`](../src/AGENTS.md) | `691fe4b27b26d374` |
@@ -129,7 +129,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 23 | [`tests/api.test.mjs`](../tests/api.test.mjs) · [`tests/hooks.test.mjs`](../tests/hooks.test.mjs) · [`tests/broker.test.mjs`](../tests/broker.test.mjs) · [`tests/fields.test.mjs`](../tests/fields.test.mjs) · [`tests/ledger.test.mjs`](../tests/ledger.test.mjs) | `f0489b14536c99c6` |
+| Tests | 24 | [`tests/api.test.mjs`](../tests/api.test.mjs) · [`tests/hooks.test.mjs`](../tests/hooks.test.mjs) · [`tests/broker.test.mjs`](../tests/broker.test.mjs) · [`tests/fields.test.mjs`](../tests/fields.test.mjs) · [`tests/ledger.test.mjs`](../tests/ledger.test.mjs) | `fc8d3949608b0eb4` |
 
 ## tests-browser
 
