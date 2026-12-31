@@ -28,7 +28,7 @@ export const Rejection = z.object({
   field: z.string().openapi({ example: 'mechanical.tensile_ksi' }),
   value: z.unknown(),
   cite: Citation.partial().nullable().optional(),
-  reason: z.enum(['no-citation', 'unknown-document', 'cited-line-missing', 'cited-line-hidden', 'value-not-on-cited-line']),
+  reason: z.enum(['no-citation', 'unknown-document', 'cited-line-missing', 'cited-line-hidden', 'value-not-on-cited-line', 'cross-document-citation']),
 }).openapi('Rejection');
 
 export const UntrustedLine = z.object({

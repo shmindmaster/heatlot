@@ -407,7 +407,8 @@
               "unknown-document",
               "cited-line-missing",
               "cited-line-hidden",
-              "value-not-on-cited-line"
+              "value-not-on-cited-line",
+              "cross-document-citation"
             ]
           }
         },

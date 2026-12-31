@@ -698,7 +698,7 @@ function renderReceipts() {
     }
   }
   body.replaceChildren(h('div', { class: 'seal-wrap' }, seal),
-    h('p', { class: 'key' }, `Signing key ${short(keyId, 16)} · approval and release each recompute the verdict from the files before they act, so each leaves its own run.`),
+    h('p', { class: 'key' }, `Signing key ${short(keyId, 16)} · approval and release do not recompute the verdict. Each checks the stored inspection against the signed receipts, and release also checks the packet files against the inspected hashes. A refusal is recorded as its own receipt.`),
     h('ol', { class: 'timeline', 'aria-label': 'Receipts, oldest first' }, ...items));
 }
 
