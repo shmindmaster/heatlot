@@ -809,6 +809,8 @@ model is wrong.
   Anything but ACCEPT quarantines the material and writes a nonconformance record. Release needs
   an inspector's approval, which is minted only for an ACCEPT, bound to the hash of the decision
   (packet files, spec, verdict, findings), and usable once.
+- The stored inspection is not signed, so approval and release verify the packet's receipt chain and
+  refuse a record that differs from the last signed inspection.
 
 ## Consequences
 

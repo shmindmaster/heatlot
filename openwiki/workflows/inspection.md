@@ -21,6 +21,7 @@ tags: [inspection, release]
 
 - Approval is refused if already released, not ACCEPT, or any flagged line exists in the packet.
 - The authorization binds tool `release-material` to the decision hash.
+- Approval and release verify the receipt chain and refuse a stored inspection that differs from the last signed one: decision, text-layer hashes, untrusted lines (`record-mismatch`, `ledger-broken`).
 - Release re-hashes the PDFs (`packet-changed`), consumes the authorization and writes `release.json`. Material releases once.
 
 A corrected submission is a new packet id with `resubmits` (PKT-24002R). False refusals: [runbook](../../docs/runbooks/false-refusal.md).

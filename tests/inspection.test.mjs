@@ -81,7 +81,7 @@ test('a release bound to one decision cannot release a changed decision', async 
   const r = await inspect(packetDir('PKT-24001'), { out: out() });
   const auth = approveRelease(r, { by: 'inspector' });
   const altered = { ...r, decision: { ...r.decision, po: 'PO-99999' } };
-  await assert.rejects(release(altered, auth), refused('payload-changed'));
+  await assert.rejects(release(altered, auth), refused('record-mismatch'));
 });
 
 test('untrusted text blocks release even when the rules accept', async () => {

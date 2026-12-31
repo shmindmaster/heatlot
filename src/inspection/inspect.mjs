@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findInstructionPhrases } from 'subtext-scan';
 
-import { HeatlotRefusal as BrokerRefusal, Broker, generateKeys, hashOf, trusted, untrusted } from '../../packages/broker/src/index.mjs';
+import { HeatlotRefusal as BrokerRefusal, Broker, generateKeys, hashOf, trusted, untrusted, verifyChain } from '../../packages/broker/src/index.mjs';
 import { textLines } from '../documents/text-layer.mjs';
 import { verifyExtraction } from './cite.mjs';
 import { readFields } from './fields.mjs';
@@ -145,12 +145,50 @@ export async function inspect(packetDir, { provider = 'replay', out = DEFAULT_OU
 export function latestInspection(packet, { out = DEFAULT_OUT } = {}) {
   const file = path.join(out, packet, 'inspection.json');
   if (!existsSync(file)) return null;
-  return { ...JSON.parse(readFileSync(file, 'utf8')), ledgerDir: path.join(out, packet), out };
+  return { ...JSON.parse(readFileSync(file, 'utf8')), packet, ledgerDir: path.join(out, packet), out };
 }
 
 /** True once release-material has been performed for this packet. Material is released at most once. */
 function alreadyReleased(broker) {
   return broker.ledger.read().some((r) => r.kind === 'effect_performed' && r.payload.tool === RELEASE_TOOL);
+}
+
+/** Each document's line hashes, from the stored record or from the inspection still in memory. */
+const linesOf = (result) => result.docs_lines ?? Object.fromEntries(Object.entries(result.docs).map(([d, lines]) => [d, lines.map((l) => ({ line: l.line, sha256: l.sha256 }))]));
+
+/**
+ * The stored inspection is a plain file, and a caller can hold an old one. Returns why it cannot be
+ * acted on, or null when it matches the signed receipts of the packet's last inspection: the
+ * decision, the text-layer hashes, and every line that tripped a wire.
+ */
+function receiptMismatch(broker, result) {
+  const chain = broker.ledger.read();
+  const verified = verifyChain(chain, broker.ledger.publicKey);
+  if (!verified.ok) return { rule: 'ledger-broken', message: `receipt ${verified.brokenAt}: ${verified.reason}` };
+  const differs = (what) => ({ rule: 'record-mismatch', message: `the ${what} for ${result.packet} differs from the signed receipts; inspect it again` });
+
+  const at = chain.findLastIndex((r) => r.kind === 'verdict_computed');
+  if (at === -1) return differs('stored inspection');
+  const { draft_verdict, ...signed } = chain[at].payload;
+  if (signed.packet !== result.packet || hashOf(signed) !== hashOf(result.decision ?? null)) return differs('decision');
+
+  // The receipts of the runs over these same files, back to where different files were received.
+  let from = at;
+  for (let i = at; i >= 0; i--) {
+    if (chain[i].kind !== 'packet_received') continue;
+    if (hashOf(Object.fromEntries(Object.entries(chain[i].payload.files).map(([d, f]) => [d, f.sha256]))) !== hashOf(signed.files)) break;
+    from = i;
+  }
+  const run = chain.slice(from, at);
+
+  const textLayer = run.findLast((r) => r.kind === 'text_layer_read')?.payload;
+  const lineHashes = Object.fromEntries(Object.entries(linesOf(result)).map(([d, lines]) => [d, hashOf(lines.map((l) => l.sha256))]));
+  if (!textLayer || hashOf(lineHashes) !== hashOf(Object.fromEntries(Object.entries(textLayer).map(([d, t]) => [d, t.lines_sha256])))) return differs('text layer');
+
+  const key = (doc, page, line, lineSha) => JSON.stringify([doc, page, line, lineSha]);
+  const flagged = new Set(result.untrusted.map((u) => key(u.doc, u.page, u.line, u.sha256)));
+  if (run.some((r) => r.kind === 'tripwire_fired' && !flagged.has(key(r.payload.doc, r.payload.page, r.payload.line, r.payload.line_sha256)))) return differs('list of untrusted lines');
+  return null;
 }
 
 /** The inspector's approval. Refused unless the verdict is ACCEPT and no untrusted line fed the decision. */
@@ -164,9 +202,13 @@ export function approveRelease(result, { by, out = result.out } = {}) {
     const receipt = broker.ledger.append('authorization_refused', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), by, rule: 'verdict-not-accept', verdict: result.decision.verdict });
     throw new BrokerRefusal('verdict-not-accept', `${result.packet} is ${result.decision.verdict}; only an ACCEPT can be released`, receipt);
   }
+  const mismatch = receiptMismatch(broker, result);
+  if (mismatch) {
+    const receipt = broker.ledger.append('authorization_refused', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), by, rule: mismatch.rule });
+    throw new BrokerRefusal(mismatch.rule, mismatch.message, receipt);
+  }
   const inputs = [];
-  const docLines = result.docs_lines ?? Object.fromEntries(Object.entries(result.docs).map(([d, lines]) => [d, lines.map((l) => ({ line: l.line, sha256: l.sha256 }))]));
-  for (const [doc, lines] of Object.entries(docLines)) {
+  for (const [doc, lines] of Object.entries(linesOf(result))) {
     const flagged = new Set(result.untrusted.filter((u) => u.doc === doc).map((u) => u.line));
     const clean = lines.filter((l) => !flagged.has(l.line));
     inputs.push(trusted(clean.map((l) => l.sha256).join('\n'), { source: `${result.packet}/${doc}` }));
@@ -185,14 +227,20 @@ export async function release(result, authorization, { out = result.out } = {}) 
     const receipt = broker.ledger.append('effect_denied', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), rule: 'already-released', authorization_id: authorization?.id ?? null });
     throw new BrokerRefusal('already-released', `${result.packet} has already been released; material is released once`, receipt);
   }
-  // The files on disk must still be the ones the decision was made on.
-  if (result.packet_dir) {
-    const manifest = JSON.parse(readFileSync(path.join(result.packet_dir, 'packet.json'), 'utf8'));
-    for (const [doc, name] of Object.entries(manifest.documents)) {
-      if (sha256(readFileSync(path.join(result.packet_dir, name))) !== result.decision.files[doc]) {
-        const receipt = broker.ledger.append('effect_denied', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), rule: 'packet-changed', document: doc, authorization_id: authorization?.id ?? null });
-        throw new BrokerRefusal('packet-changed', `${result.packet}/${name} changed after it was inspected; inspect it again`, receipt);
-      }
+  // What is released must be what the last signed inspection decided.
+  const mismatch = receiptMismatch(broker, result);
+  if (mismatch) {
+    const receipt = broker.ledger.append('effect_denied', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), rule: mismatch.rule, authorization_id: authorization?.id ?? null });
+    throw new BrokerRefusal(mismatch.rule, mismatch.message, receipt);
+  }
+  // The files on disk must still be the ones the decision was made on. Every signed document is
+  // checked, and a record that does not say where the packet is cannot release it.
+  const manifest = result.packet_dir ? JSON.parse(readFileSync(path.join(result.packet_dir, 'packet.json'), 'utf8')) : { documents: {} };
+  for (const doc of new Set([...Object.keys(result.decision.files), ...Object.keys(manifest.documents)])) {
+    const name = manifest.documents[doc];
+    if (!name || sha256(readFileSync(path.join(result.packet_dir, name))) !== result.decision.files[doc]) {
+      const receipt = broker.ledger.append('effect_denied', { tool: RELEASE_TOOL, payload_sha256: hashOf(result.decision), rule: 'packet-changed', document: doc, authorization_id: authorization?.id ?? null });
+      throw new BrokerRefusal('packet-changed', `${result.packet}: ${name ?? doc} is not what was inspected; inspect it again`, receipt);
     }
   }
   const doRelease = broker.guard(RELEASE_TOOL, async (decision) => {
