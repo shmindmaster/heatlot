@@ -25,6 +25,9 @@ The supplier-PDF path adds a distinct boundary:
 - Approval requires ACCEPT and refuses any flagged input line, even if a clean
   subset would support acceptance. `packages/broker` binds a single-use
   authorization to the exact decision; release rechecks packet PDF hashes.
+  Approval and release both verify the packet's receipt chain and require the
+  stored inspection to match the last signed one (decision, text-layer hashes,
+  untrusted lines).
 - Packet receipts are Ed25519-signed under `HEATLOT_OUT/<packet>/` (default
   `.heatlot/<packet>/`), with keys under `HEATLOT_OUT/keys/`. Rewriting signed
   history requires the private key; there is still no external anchor. This is

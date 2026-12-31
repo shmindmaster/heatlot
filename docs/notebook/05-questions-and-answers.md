@@ -106,7 +106,7 @@ Nothing. It is open source under the Apache 2.0 license.
 Probably the rule that a failed citation turns into a missing value. Mistakes then lean toward caution on their own.
 
 **How do you know the safeguards work?**
-The project breaks them on purpose. It has 34 small sabotages, and the tests have to notice each one.
+The project breaks them on purpose. It has 36 small sabotages, and the tests have to notice each one.
 
 **Can I reuse a piece of it?**
 Yes. The broker, which guards actions behind a one-use approval, can be imported into other software.

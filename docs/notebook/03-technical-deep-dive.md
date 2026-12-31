@@ -88,7 +88,7 @@ The *alternative* was to rebuild a story from application logs. Logs are written
 
 A passing test suite may mean that the code is right. It may also mean that the tests cannot fail.
 
-Heatlot therefore includes 34 deliberate acts of sabotage, called mutations. Each one weakens a single safeguard in a scratch copy: ignore the limits, trust hidden text, skip the signature, allow a second release. The suite must then fail. If a sabotage goes unnoticed, the check fails.
+Heatlot therefore includes 36 deliberate acts of sabotage, called mutations. Each one weakens a single safeguard in a scratch copy: ignore the limits, trust hidden text, skip the signature, allow a second release. The suite must then fail. If a sabotage goes unnoticed, the check fails.
 
 The *alternative* was to report code coverage. Coverage shows that a line ran. It does not show that anybody would notice if the line were wrong.
 

@@ -1,0 +1,11 @@
+{
+  "id": "inspect/skip-receipt-decision",
+  "guard": "release-signed-decision",
+  "target": "src/inspection/inspect.mjs",
+  "patch": {
+    "find": "  if (signed.packet !== result.packet || hashOf(signed) !== hashOf(result.decision ?? null)) return differs('decision');",
+    "replace": "  // mutation: act on a stored decision without comparing it to the signed receipt"
+  },
+  "expected_eval": "release-signed-decision",
+  "catcher_pattern": "a stored verdict changed to ACCEPT cannot be approved"
+}

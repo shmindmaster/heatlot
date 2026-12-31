@@ -6,6 +6,10 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Approval and release now require the stored inspection to match the signed receipts of the last
+  inspection (new refusal rule `record-mismatch`), and release refuses a record with no packet folder.
+
 ## [0.4.4] - 2026-12-23
 
 ### Changed

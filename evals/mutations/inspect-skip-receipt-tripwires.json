@@ -1,0 +1,11 @@
+{
+  "id": "inspect/skip-receipt-tripwires",
+  "guard": "release-signed-tripwires",
+  "target": "src/inspection/inspect.mjs",
+  "patch": {
+    "find": "return differs('list of untrusted lines');",
+    "replace": "return null;"
+  },
+  "expected_eval": "release-signed-tripwires",
+  "catcher_pattern": "a signed tripwire removed from the stored inspection still stops approval"
+}

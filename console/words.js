@@ -75,6 +75,7 @@ export const REFUSAL = {
   'no-authorization': 'No authorization was presented.',
   'wrong-tool': 'The authorization was issued for a different action.',
   'ledger-broken': 'The receipt chain is broken, so nothing can be released.',
+  'record-mismatch': 'The stored inspection differs from the signed receipts. Inspect the packet again.',
 };
 export const refusalWords = (rule, fallback) => REFUSAL[rule] ?? fallback ?? 'The broker refused the request.';
 

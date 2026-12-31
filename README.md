@@ -158,8 +158,8 @@ You should not have to take the model's word, or this README's. The checks are i
 and run in CI.
 
 - **The model's draft verdict is recorded and never acted on.** Only the rules produce a verdict.
-- **Each guard has a mutation.** `npm run evals:mutate` applies 34 patches, each one removing a
-  check, and requires the suite to catch every one. It reports 34 of 34 caught.
+- **Each guard has a mutation.** `npm run evals:mutate` applies 36 patches, each one removing a
+  check, and requires the suite to catch every one. It reports 36 of 36 caught.
 - **Release is a ledger fact.** An authorization is bound to the hash of the exact decision,
   checked against the receipt ledger so single use survives a restart, and refused outright when
   any input that fed the decision was untrusted. There is no override flag.
@@ -268,7 +268,7 @@ nothing to enforce it.
 | Command | Proves |
 |---|---|
 | `npm test` | Unit tests for the inspection flow, the control layer and `packages/broker` |
-| `npm run evals:mutate` | Every guard can fail: 34/34 mutations caught |
+| `npm run evals:mutate` | Every guard can fail: 36/36 mutations caught |
 | `npm run verify:all` | Everything deterministic, at the expected exit codes |
 | `npm run gate` / `gate:drill` | The release gate holds its floors and blocks each deliberate regression |
 | `npm run docs:openapi -- --check` / `lint:openapi` | The committed OpenAPI 3.1 document is generated from the code, and passes Redocly |
