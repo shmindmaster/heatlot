@@ -402,14 +402,15 @@
           },
           "reason": {
             "type": "string",
-            "enum": [
+            "x-extensible-enum": [
               "no-citation",
               "unknown-document",
               "cited-line-missing",
               "cited-line-hidden",
               "value-not-on-cited-line",
               "cross-document-citation"
-            ]
+            ],
+            "description": "One of no-citation, unknown-document, cited-line-missing, cited-line-hidden, value-not-on-cited-line, cross-document-citation; new reasons may be added."
           }
         },
         "required": [

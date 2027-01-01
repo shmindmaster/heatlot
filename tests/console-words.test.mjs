@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { REFUSAL, REJECTION } from '../console/words.js';
-import { Rejection } from '../src/api/schemas.mjs';
+import { REJECTION_REASONS } from '../src/api/schemas.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -28,9 +28,8 @@ test('console: every refusal rule thrown by inspect.mjs and the broker package h
 test('console: every citation rejection reason is in the API schema and has wording', () => {
   const reasons = quoted(read('src/inspection/cite.mjs'), /reason:\s*'([a-z-]+)'/g);
   assert.ok(reasons.includes('cross-document-citation'));
-  const schemaReasons = Rejection.shape.reason.options;
   for (const reason of new Set(reasons)) {
-    assert.ok(schemaReasons.includes(reason), `${reason} is missing from the Rejection schema`);
+    assert.ok(REJECTION_REASONS.includes(reason), `${reason} is missing from the API schema`);
     assert.ok(REJECTION[reason], `no console wording for rejection ${reason}`);
   }
 });

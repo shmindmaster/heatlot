@@ -516,14 +516,6 @@
                   "type": "string"
                 },
                 "reason": {
-                  "enum": [
-                    "no-citation",
-                    "unknown-document",
-                    "cited-line-missing",
-                    "cited-line-hidden",
-                    "value-not-on-cited-line",
-                    "cross-document-citation"
-                  ],
                   "type": "string"
                 },
                 "value": {}
