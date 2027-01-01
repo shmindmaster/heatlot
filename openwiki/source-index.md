@@ -41,7 +41,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 5 | [`console/app.js`](../console/app.js) · [`console/index.html`](../console/index.html) · [`console/words.js`](../console/words.js) · [`console/pdfview.js`](../console/pdfview.js) · [`console/styles.css`](../console/styles.css) | `df93b6bcd94095d6` |
+| Implementation | 5 | [`console/app.js`](../console/app.js) · [`console/index.html`](../console/index.html) · [`console/words.js`](../console/words.js) · [`console/pdfview.js`](../console/pdfview.js) · [`console/styles.css`](../console/styles.css) | `cec83dc30a61607e` |
 
 ## context
 
@@ -123,13 +123,13 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Interfaces | 1 | [`src/api/app.mjs`](../src/api/app.mjs) | `f69df9504d98d8de` |
 | Models | 4 | [`src/providers/openai.mjs`](../src/providers/openai.mjs) · [`src/providers/anthropic.mjs`](../src/providers/anthropic.mjs) · [`src/providers/openai-live.mjs`](../src/providers/openai-live.mjs) · [`src/providers/anthropic-live.mjs`](../src/providers/anthropic-live.mjs) | `7d543cdfbe689456` |
 | Project files | 1 | [`src/AGENTS.md`](../src/AGENTS.md) | `691fe4b27b26d374` |
-| Storage | 1 | [`src/api/schemas.mjs`](../src/api/schemas.mjs) | `9e0c3f87b187b6ee` |
+| Storage | 1 | [`src/api/schemas.mjs`](../src/api/schemas.mjs) | `a649dc5a1beefe1d` |
 
 ## tests
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 24 | [`tests/api.test.mjs`](../tests/api.test.mjs) · [`tests/hooks.test.mjs`](../tests/hooks.test.mjs) · [`tests/broker.test.mjs`](../tests/broker.test.mjs) · [`tests/fields.test.mjs`](../tests/fields.test.mjs) · [`tests/ledger.test.mjs`](../tests/ledger.test.mjs) | `fc8d3949608b0eb4` |
+| Tests | 25 | [`tests/api.test.mjs`](../tests/api.test.mjs) · [`tests/hooks.test.mjs`](../tests/hooks.test.mjs) · [`tests/broker.test.mjs`](../tests/broker.test.mjs) · [`tests/fields.test.mjs`](../tests/fields.test.mjs) · [`tests/ledger.test.mjs`](../tests/ledger.test.mjs) | `c70872befa68b564` |
 
 ## tests-browser
 
