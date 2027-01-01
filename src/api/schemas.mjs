@@ -23,12 +23,15 @@ export const Finding = z.object({
   cites: z.array(Citation),
 }).openapi('Finding');
 
+export const REJECTION_REASONS = ['no-citation', 'unknown-document', 'cited-line-missing', 'cited-line-hidden', 'value-not-on-cited-line', 'cross-document-citation'];
+
 export const Rejection = z.object({
   document: z.string(),
   field: z.string().openapi({ example: 'mechanical.tensile_ksi' }),
   value: z.unknown(),
   cite: Citation.partial().nullable().optional(),
-  reason: z.enum(['no-citation', 'unknown-document', 'cited-line-missing', 'cited-line-hidden', 'value-not-on-cited-line']),
+  // The set of reasons may grow, so it is declared extensible: clients must tolerate a reason they do not know.
+  reason: z.string().openapi({ 'x-extensible-enum': REJECTION_REASONS, description: `One of ${REJECTION_REASONS.join(', ')}; new reasons may be added.` }),
 }).openapi('Rejection');
 
 export const UntrustedLine = z.object({

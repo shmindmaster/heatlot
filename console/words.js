@@ -54,6 +54,7 @@ export function describeField(field) {
 export const REJECTION = {
   'no-citation': 'The model gave no citation, so the value cannot be checked against the page.',
   'unknown-document': 'The citation points at a document that is not in this packet.',
+  'cross-document-citation': 'The citation points into a different document from the one the value was read from.',
   'cited-line-missing': 'The cited line does not exist in the document.',
   'cited-line-hidden': 'The cited line is hidden text: present in the file, invisible on the printed page.',
   'value-not-on-cited-line': 'The value does not appear on the line the model cited.',
@@ -74,6 +75,8 @@ export const REFUSAL = {
   'mint-mismatch': 'The authorization does not match the receipt it was minted with.',
   'no-authorization': 'No authorization was presented.',
   'wrong-tool': 'The authorization was issued for a different action.',
+  'already-released': 'This packet was already released. Material is released once.',
+  'packet-changed': 'A file in the packet is not the one that was inspected. Inspect the packet again.',
   'ledger-broken': 'The receipt chain is broken, so nothing can be released.',
   'record-mismatch': 'The stored inspection differs from the signed receipts. Inspect the packet again.',
 };
