@@ -6,6 +6,19 @@ adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-31
+
+### Changed
+- The console words every refusal and every citation rejection in plain language, including
+  `cross-document-citation`, `already-released` and `packet-changed`. The receipts note now
+  says what approval and release check: the stored inspection against the signed receipts, and
+  for release also the packet file hashes. It no longer says they recompute the verdict.
+- API: the citation rejection `reason` is declared as an extensible string. The server already
+  returned `cross-document-citation`, which the released contract did not list. Clients must
+  tolerate a reason they do not know. The MCP catalog follows.
+- Runtime dependencies updated: `hono` 5.0.6, `@hono/node-server` 2.2.0 and
+  `@hono/zod-openapi` 1.7.0.
+
 ### Fixed
 - Approval and release now require the stored inspection to match the signed receipts of the last
   inspection (new refusal rule `record-mismatch`), and release refuses a record with no packet folder.
