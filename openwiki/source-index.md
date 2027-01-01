@@ -28,7 +28,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `db5688db5b8ac60c` |
+| Documentation | 6 | [`ROADMAP.md`](../ROADMAP.md) · [`SECURITY.md`](../SECURITY.md) · [`CHANGELOG.md`](../CHANGELOG.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) · [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `5b319fd3af5889a1` |
 | Project files | 4 | [`README.md`](../README.md) · [`package.json`](../package.json) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `012b79cd690cd555` |
 
 ## bin
@@ -54,7 +54,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Documentation | 16 | [`docs/API.md`](../docs/API.md) · [`docs/DATA.md`](../docs/DATA.md) · [`docs/PRODUCT.md`](../docs/PRODUCT.md) · [`docs/TESTING.md`](../docs/TESTING.md) · [`docs/SECURITY.md`](../docs/SECURITY.md) | `980fe335a0177cd2` |
-| Operations | 2 | [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) · [`docs/runbooks/false-refusal.md`](../docs/runbooks/false-refusal.md) | `3df0922bbf5587b8` |
+| Operations | 2 | [`docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md) · [`docs/runbooks/false-refusal.md`](../docs/runbooks/false-refusal.md) | `13f04433fc76f3c1` |
 | Project files | 6 | [`docs/README.md`](../docs/README.md) · [`docs/product/README.md`](../docs/product/README.md) · [`docs/runbooks/README.md`](../docs/runbooks/README.md) · [`docs/development/README.md`](../docs/development/README.md) · [`docs/architecture/README.md`](../docs/architecture/README.md) | `cd04ef645139716e` |
 
 ## evals
