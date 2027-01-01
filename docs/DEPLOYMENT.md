@@ -19,7 +19,7 @@ again, only the npm account owner can do it:
 2. Set the repository variable `NPM_TRUSTED_PUBLISHING` to `true`.
 
 To release, bump `version` in `package.json`, `package-lock.json` and `docs/api/openapi.json`,
-date the changelog entry, merge, and tag
+update the supported version in `SECURITY.md`, date the changelog entry, merge, and tag
 `git tag -a vX.Y.Z -m "Heatlot X.Y.Z"`. The published check is
 `npx heatlot@X.Y.Z demo`, which exits 3 and names the missing tensile test.
 
